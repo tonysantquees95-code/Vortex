@@ -23,7 +23,7 @@ export function CriarPerfil({ aoCriar }: { aoCriar: () => void }) {
         <div className="flex flex-col items-center gap-2 pb-2">
           <Logo tam={64} />
           <h1 className="text-xl font-extrabold">Escolha o seu apelido</h1>
-          <p className="text-center text-sm text-suave">É assim que seus amigos vão te achar. <b className="text-texto">Depois de escolhido, o apelido não muda.</b></p>
+          <p className="text-center text-sm text-suave">É assim que seus amigos vão te achar. <b className="text-texto">Pense com carinho: depois, só dá para trocar uma vez a cada 30 dias.</b></p>
         </div>
         <div className="flex items-center rounded-xl border border-borda bg-painel px-4 focus-within:border-neon">
           <span className="text-suave">@</span>

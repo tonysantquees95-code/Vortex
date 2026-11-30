@@ -30,5 +30,6 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 29/11/2026 | Conserto da abertura do Voxix embutido: no Android o caminho precisa começar com `/`; no Windows o comando que cria a janela precisa ser `async`. Textos do apelido atualizados (termos 4). O Voxix passa a existir só dentro do Vortex | `VoxixActivity.java`, `desktop/src-tauri/src/main.rs`, `app/src/voxix` |
 | 2026-11-28 | Emojis usados como ícone de tela viraram desenhos no padrão de ícones do app (apresentação, permissões e botões). Regra: ícone novo nunca é emoji; o teclado de emojis do chat continua. | `app/src/icones.tsx` e telas |
 | 2026-11-27 | Manual criado | `MANUAL.md` |

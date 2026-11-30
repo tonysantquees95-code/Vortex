@@ -28,6 +28,7 @@ export const NOVIDADES: Novidade[] = [
   { id: 21, data: "2026-11-25", tipo: "novo", titulo: "Vortex grátis, sem login", texto: "O Vortex agora é 100% grátis: abra e jogue sem criar conta e sem pagar nada. O Vetorial ID ficou opcional, só para quem quer os saves na nuvem. Os termos foram atualizados para dizer isso." },
   { id: 22, data: "2026-11-26", tipo: "melhoria", titulo: "Entrar com o Vetorial ID", texto: "O Vortex continua grátis, mas agora abre com o Vetorial ID (conta grátis, a mesma da Vênus). Entre uma vez e depois ele abre até sem internet. Seus jogos e saves continuam como estavam." },
   { id: 23, data: "2026-11-26", tipo: "novo", titulo: "Voxix agora é do Vortex", texto: "O chat Voxix passou a viver dentro do Vortex: abra pelo botão Voxix da barra, em outra janela ou tela, e continue jogando enquanto conversa. Seus amigos veem o jogo que você está jogando (você escolhe quem vê, ou fica invisível), o perfil mostra os 3 jogos mais jogados e as conquistas, e dá para trocar o @ uma vez a cada 30 dias. Suas conversas e sua conta do Voxix continuam como estavam." },
+  { id: 24, data: "2026-11-29", tipo: "correcao", titulo: "Voxix abrindo dentro do Vortex", texto: "Corrigimos o endereço usado para abrir o Voxix no Android e o jeito de abrir a janela dele no Windows, que podiam deixar uma tela de erro ou travada. Os textos também passam a dizer que o apelido pode ser trocado uma vez a cada 30 dias." }
 ];
 
 export const ROTULO: Record<TipoNovidade, string> = { novo: "Novo", melhoria: "Melhorou", correcao: "Corrigido" };

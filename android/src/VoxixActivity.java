@@ -40,7 +40,8 @@ public class VoxixActivity extends BridgeActivity {
             JSONObject json = new JSONObject(new String(saida.toByteArray(), "UTF-8"));
             JSONObject servidor = json.optJSONObject("server");
             if (servidor == null) { servidor = new JSONObject(); json.put("server", servidor); }
-            servidor.put("appStartPath", "voxix.html");
+            // a barra é obrigatória: o Capacitor cola este texto em "https://localhost" sem acrescentar nada
+            servidor.put("appStartPath", "/voxix.html");
             this.config = new CapConfig(getAssets(), json);
         } catch (Exception e) {
             // sem a configuração própria o Capacitor abriria o Vortex aqui; melhor fechar do que mostrar a tela errada

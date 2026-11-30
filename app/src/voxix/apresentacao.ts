@@ -1,7 +1,7 @@
 // Primeira abertura: conhecer as funções, entender as permissões e aceitar os termos.
 // Mudou o texto dos termos: suba VERSAO_DOS_TERMOS e a pessoa aceita de novo.
 import type { NomeIcone } from "./icones.tsx";
-export const VERSAO_DOS_TERMOS = 3;
+export const VERSAO_DOS_TERMOS = 4;
 const CHAVE_TERMOS = "voxix.termos";
 const CHAVE_TOUR = "voxix.tour";
 
@@ -9,7 +9,7 @@ export interface PassoDoTour { icone: NomeIcone; titulo: string; texto: string; 
 
 export const TOUR: PassoDoTour[] = [
   { icone: "jogo", titulo: "Bem-vindo ao Voxix", texto: "O chat feito para gamers: conversa rápida como no WhatsApp, com a cara de comunidade do Discord.", como: ["Deslize ou toque em Próximo para conhecer as funções.", "Você pode rever esta apresentação quando quiser, nos Ajustes."] },
-  { icone: "arroba", titulo: "Seu apelido", texto: "Seus amigos te encontram pelo apelido, não pelo e-mail nem pelo telefone.", como: ["Você escolhe o apelido uma vez, depois do login.", "Ele não muda depois: pense com carinho."] },
+  { icone: "arroba", titulo: "Seu apelido", texto: "Seus amigos te encontram pelo apelido, não pelo e-mail nem pelo telefone.", como: ["Você escolhe o apelido uma vez, depois do login.", "Dá para trocar uma vez a cada 30 dias. Por enquanto a troca é feita no Voxix que fica dentro do Vortex."] },
   { icone: "conversa", titulo: "Conversas ao vivo", texto: "As mensagens chegam na hora e você recebe um aviso quando a conversa não está na tela. O histórico fica guardado na sua conta: ao entrar no computador, no navegador ou no iPhone, as conversas estão lá.", como: ["Toque no + e digite o apelido exato de um amigo.", "Se a internet cair, a mensagem espera e é reenviada quando você tocar nela."] },
   { icone: "grupo", titulo: "Comunidades e salas", texto: "Crie uma comunidade para o seu grupo, com salas de texto onde todo mundo conversa ao vivo e vê quem está online. Ela pode ser pública (aparece na lista) ou privada (só entra com convite).", como: ["Abra a aba Comunidades e toque em Criar.", "Convide por link ou por código: quem recebe cola em Entrar.", "O dono cria e apaga salas, troca o código e remove quem atrapalha.", "O servidor guarda só as últimas mensagens de cada sala, por uma semana."] },
   { icone: "microfone", titulo: "Ditado por microfone", texto: "Não quer digitar? Toque no microfone e fale: a fala vira texto, sem mandar áudio gravado para ninguém.", como: ["No Android usa o reconhecimento de voz do próprio aparelho.", "No Windows, no iPhone e no navegador grava até 30 segundos só para transcrever; o áudio não fica guardado."] },
@@ -20,7 +20,7 @@ export const TOUR: PassoDoTour[] = [
 
 export const TERMOS: { titulo: string; texto: string }[] = [
   { titulo: "1. O que é o Voxix", texto: "O Voxix é um aplicativo de conversa para gamers da Vetorial Tech. Nesta fase ele está em testes (beta): pode ter erros, mudar e ficar fora do ar sem aviso." },
-  { titulo: "2. Conta e apelido", texto: "Você entra com o seu Vetorial ID e escolhe um apelido, que não pode ser trocado depois. Você é responsável pela sua conta e por tudo que é feito com ela. Não use apelido que imite outra pessoa, a equipe ou marcas." },
+  { titulo: "2. Conta e apelido", texto: "Você entra com o seu Vetorial ID e escolhe um apelido, que pode ser trocado no máximo uma vez a cada 30 dias. Você é responsável pela sua conta e por tudo que é feito com ela. Não use apelido que imite outra pessoa, a equipe ou marcas." },
   { titulo: "3. Quem pode usar", texto: "Nesta fase de testes o Voxix é só para maiores de 18 anos. Se você tem menos de 18, não use o aplicativo." },
   { titulo: "4. Como se comportar", texto: "É proibido assediar, ameaçar, discriminar, enviar conteúdo sexual envolvendo menores, golpes, spam, conteúdo ilegal ou que exponha dados de outras pessoas. Quem fizer isso pode ter a conta bloqueada, e casos graves podem ser encaminhados às autoridades." },
   { titulo: "5. Suas mensagens e a sua privacidade", texto: "O histórico das suas conversas diretas fica guardado no servidor da Vetorial Tech, ligado à sua conta, para aparecer em todos os aparelhos em que você entrar. Ele é usado só para entregar e mostrar as mensagens: o Voxix não lê as suas conversas nem as usa para outra coisa. Quando você apaga uma conversa, ela some para você; a outra pessoa continua com a dela, e mensagens podem ser mantidas pelo tempo necessário para tratar denúncias e cumprir a lei. Se você denunciar alguém, o trecho enviado junto com a denúncia é guardado para a revisão. Se você bloquear alguém, as mensagens dela deixam de chegar até você." },

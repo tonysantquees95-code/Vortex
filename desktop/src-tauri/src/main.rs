@@ -184,7 +184,7 @@ fn instalar_atualizacao_baixada() -> Result<(), String> {
 
 /// Abre o Voxix numa janela própria, ao lado do Vortex (o Vortex continua rodando). Se já está aberta, só traz para a frente.
 #[tauri::command]
-fn abrir_voxix(app: tauri::AppHandle) -> Result<(), String> {
+async fn abrir_voxix(app: tauri::AppHandle) -> Result<(), String> {
     if let Some(j) = app.get_webview_window("voxix") {
         let _ = j.unminimize();
         let _ = j.show();
