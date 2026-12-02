@@ -1,5 +1,5 @@
 //! Jogos de PC que já estão instalados: Steam e Epic Games (lidos dos arquivos dos próprios lançadores, sem senha)
-//! e programas escolhidos à mão. Cada um vira um atalho (.url ou .lnk) na pasta "Jogos PC" do Vortex, e o
+//! e programas escolhidos à mão. Cada um vira um atalho (.url ou .lnk) na pasta "Jogos PC" do Vortexial, e o
 //! escaneamento normal da biblioteca faz o resto. Só abre pelo lançador oficial: nada é copiado nem baixado.
 
 use std::fs;

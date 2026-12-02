@@ -1,4 +1,4 @@
-// Telas que o teste visual visita no Vortex (no navegador roda o motor de demonstração, sem celular de verdade).
+// Telas que o teste visual visita no Vortexial (no navegador roda o motor de demonstração, sem celular de verdade).
 import { readFileSync } from "node:fs";
 const src = (f) => readFileSync(new URL(`../src/${f}`, import.meta.url), "utf8");
 const TERMOS = src("termos.ts").match(/VERSAO_DOS_TERMOS\s*=\s*(\d+)/)[1];

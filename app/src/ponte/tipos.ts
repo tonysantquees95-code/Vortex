@@ -31,13 +31,13 @@ export interface DriveVetorial {
   /** Abre o seletor de arquivos; null se a pessoa desistiu. */
   escolher(): Promise<{ uri: string; nome: string; bytes: number } | null>;
   enviar(uri: string, pasta: string, nome: string): Promise<{ bytes: number }>;
-  /** Baixa para a pasta do Vortex no aparelho; devolve onde ficou. */
+  /** Baixa para a pasta do Vortexial no aparelho; devolve onde ficou. */
   baixar(pasta: string, nome: string): Promise<{ caminho: string; pasta: string }>;
   apagar(pasta: string, nome: string): Promise<void>;
   cancelar(): Promise<void>;
   aoProgredir(f: (p: ProgressoDoDrive) => void): () => void;
 }
-/** Conta Vetorial ID: licença do Vortex e saves na nuvem. */
+/** Conta Vetorial ID: licença do Vortexial e saves na nuvem. */
 export interface ContaVetorial {
   estado(): Promise<EstadoConta>;
   entrar(email: string, senha: string): Promise<EstadoConta>;
@@ -47,7 +47,7 @@ export interface ContaVetorial {
   pedir<T>(metodo: "GET" | "POST" | "DELETE", caminho: string): Promise<T>;
   /** Jogos que têm save na conta (de qualquer aparelho). */
   nuvem(): Promise<SaveNaNuvem[]>;
-  /** Ponte de voz: pedidos que a Vênus fez para este aparelho (perguntar também avisa que o Vortex está aberto). */
+  /** Ponte de voz: pedidos que a Valenial AI fez para este aparelho (perguntar também avisa que o Vortexial está aberto). */
   fila(): Promise<PedidoDaVenus[]>;
   responder(id: string, ok: boolean, resumo: string): Promise<void>;
 }
@@ -107,7 +107,7 @@ export interface Motor {
   appsAndroid?(): Promise<AppAndroid[]>;
   /** Só no Android: abre um app/jogo instalado. */
   abrirApp?(pacote: string): Promise<void>;
-  /** Só no Android: abre o Vindex direto numa pasta. false = o Vindex não está instalado. */
+  /** Só no Android: abre o Vindexial direto numa pasta. false = o Vindexial não está instalado. */
   abrirNoVindex?(pasta: string): Promise<boolean>;
   /** só no Windows: grava o perfil de botões como autoconfig do RetroArch; devolve os arquivos criados */
   gravarPerfilNoRetroArch?(perfil: { nome: string; vid: string; pid: string; mapa: unknown }): Promise<string[]>;
@@ -115,7 +115,7 @@ export interface Motor {
   abrirUrl(url: string): Promise<void>;
   /** Só no Android: aparência dos botões virtuais da tela do jogo (cor do sistema, modelo, tamanho). */
   visualControles?(v: VisualControles): Promise<void>;
-  /** Windows: ajustes que o Vortex grava para o RetroArch a cada jogo aberto. */
+  /** Windows: ajustes que o Vortexial grava para o RetroArch a cada jogo aberto. */
   ajustesDeJogo?: { ler(): Promise<AjustesDeJogo>; gravar(parte: Partial<AjustesDeJogo>): Promise<AjustesDeJogo> };
   /** Só no Android: Game Bar. */
   gameBar?(definir?: Partial<ConfigGameBar>): Promise<ConfigGameBar>;
@@ -125,7 +125,7 @@ export interface Motor {
   pc?: { importar(): Promise<{ steam: number; epic: number; novos: number }>; adicionar(): Promise<boolean> };
   /** Só no Windows: abre/instala um jogo da Steam pelo aplicativo da Steam. */
   abrirSteam?(appid: number, acao: "jogar" | "instalar"): Promise<void>;
-  /** Windows e Android: abre o Voxix (chat) numa janela/tela à parte, sem fechar o Vortex. */
+  /** Windows e Android: abre o Voxix (chat) numa janela/tela à parte, sem fechar o Vortexial. */
   abrirVoxix?(): Promise<void>;
   /** Windows e Android: entrar com o Vetorial ID e sincronizar saves. */
   conta?: ContaVetorial;
@@ -181,7 +181,7 @@ export interface Motor {
   lancar(id: string): Promise<ResultadoLancamento>;
   modoJogo(nova?: ModoJogoConfig): Promise<ModoJogoConfig>;
   recuperarModoJogo(): Promise<void>;
-  /** Procura jogos soltos no aparelho, identifica o console, descompacta e guarda na pasta do Vortex (uma pasta por console). */
+  /** Procura jogos soltos no aparelho, identifica o console, descompacta e guarda na pasta do Vortexial (uma pasta por console). */
   /** Deixa um jogo só por título e tira os arquivos quebrados da biblioteca. Com simulação só conta. */
   limpar(simulacao?: boolean): Promise<RelatorioLimpeza>;
   /** Tira da biblioteca um jogo que não abriu e guarda o arquivo na pasta Corrompidos. */
@@ -190,7 +190,7 @@ export interface Motor {
   desfazerOrganizacao(): Promise<{ devolvidos: number; falhas: string[] }>;
 }
 
-/** Permissão do aparelho que o Vortex precisa (ou pode usar). */
+/** Permissão do aparelho que o Vortexial precisa (ou pode usar). */
 export interface Permissao { id: string; titulo: string; motivo: string; obrigatoria: boolean; concedida: boolean }
 
 export interface CandidataSistema { pasta: string; total: number; plataformas: Record<string, number>; ambiguos: number; amostras: string[] }

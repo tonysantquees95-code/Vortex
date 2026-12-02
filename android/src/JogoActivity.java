@@ -30,7 +30,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.nio.file.Files;
 
-/** Tela do jogo: o próprio Vortex roda o núcleo (LibretroDroid), com controle físico ou botões na tela. Guarda o save (SRAM) ao sair. */
+/** Tela do jogo: o próprio Vortexial roda o núcleo (LibretroDroid), com controle físico ou botões na tela. Guarda o save (SRAM) ao sair. */
 public class JogoActivity extends AppCompatActivity {
     private GLRetroView retro;
     private File srm;
@@ -335,7 +335,7 @@ public class JogoActivity extends AppCompatActivity {
         }
     }
 
-    /** Foto da tela do jogo, guardada em Imagens › Vortex (Android 10 ou mais novo) ou na pasta do app. */
+    /** Foto da tela do jogo, guardada em Imagens › Vortexial (Android 10 ou mais novo) ou na pasta do app. */
     private boolean tirarFoto() {
         try {
             if (android.os.Build.VERSION.SDK_INT < 26) return false;
@@ -346,7 +346,7 @@ public class JogoActivity extends AppCompatActivity {
                 public void onPixelCopyFinished(int resultado) {
                     boolean ok = false;
                     if (resultado == android.view.PixelCopy.SUCCESS) ok = guardarFoto(bm);
-                    final String msg = ok ? "Foto guardada em Imagens › Vortex." : "Não consegui guardar a foto.";
+                    final String msg = ok ? "Foto guardada em Imagens › Vortexial." : "Não consegui guardar a foto.";
                     runOnUiThread(new Runnable() { public void run() { Toast.makeText(JogoActivity.this, msg, Toast.LENGTH_SHORT).show(); } });
                 }
             }, new android.os.Handler(android.os.Looper.getMainLooper()));

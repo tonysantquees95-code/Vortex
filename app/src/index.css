@@ -101,7 +101,7 @@ html[data-formato="futurista"] .chip, html[data-formato="futurista"] .aba { bord
 html[data-formato="futurista"] [data-foco]:focus { clip-path: none; }
 html[data-formato="futurista"] .vidro, html[data-formato="futurista"] .carta { border-color: rgba(var(--neon-rgb), .35); }
 
-/* marca VORTEX no topo, com luz neon pulsando por trás */
+/* marca VORTEXIAL no topo, com luz neon pulsando por trás */
 .marca { position: relative; display: inline-block; padding: .2rem 1.6rem; isolation: isolate; }
 .marca::before { content: ""; position: absolute; left: 50%; top: 50%; width: 130%; height: 260%; transform: translate(-50%, -50%); z-index: -1; border-radius: 50%; will-change: transform, opacity;
   background: radial-gradient(closest-side, rgba(var(--neon-rgb), calc(.35 + .5 * var(--brilho))), rgba(var(--neon-rgb), .12) 55%, transparent 75%); animation: respiro 4.8s ease-in-out infinite; }
@@ -203,7 +203,7 @@ html[data-formato="futurista"] .cascata-item { border-radius: 4px; }
 
 .botao-topo { padding: .4rem .8rem; gap: .4rem; font-size: .85rem; white-space: nowrap; }
 
-/* Marca VORTEX: neons correndo em volta das letras (mesma animação do VX do Velox) */
+/* Marca VORTEXIAL: neons correndo em volta das letras (mesma animação do VX do Vixial) */
 .vx-logo { display: block; width: 100%; height: auto; overflow: visible; }
 @keyframes vx-corre { to { stroke-dashoffset: -100; } }
 .vx-logo .vx-corre { stroke-width: 5; stroke-dasharray: 13 87; stroke-dashoffset: 0; animation: vx-corre 3.4s linear infinite; }

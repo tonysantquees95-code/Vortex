@@ -70,7 +70,7 @@ export function useAtualizacao(motor: Motor, ocupado: boolean, avisar: (t: strin
 
   const instalar = useCallback(async () => {
     try {
-      avisar(motor.plataforma === "windows" ? "Atualizando… o Vortex fecha, atualiza e abre de novo." : "O Android vai pedir a sua confirmação.");
+      avisar(motor.plataforma === "windows" ? "Atualizando… o Vortexial fecha, atualiza e abre de novo." : "O Android vai pedir a sua confirmação.");
       await motor.instalarBaixada();
     } catch (e) { avisar(String(e instanceof Error ? e.message : typeof e === "string" ? e : "Não consegui instalar agora.")); }
   }, [motor, avisar]);

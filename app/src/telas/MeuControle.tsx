@@ -25,7 +25,7 @@ function useControle(): Lido | null {
   return pad;
 }
 
-/** Configuração guiada: aperta cada botão pedido e o Vortex aprende onde ele está, mesmo num controle que o sistema não identificou direito. */
+/** Configuração guiada: aperta cada botão pedido e o Vortexial aprende onde ele está, mesmo num controle que o sistema não identificou direito. */
 function Assistente({ aoTerminar, aoCancelar }: { aoTerminar: (mapa: Mapa) => void; aoCancelar: () => void }) {
   const [passo, setPasso] = useState(0);
   const [mapa, setMapa] = useState<Mapa>({});
@@ -134,7 +134,7 @@ export function MeuControle({ motor, avisar }: { motor: Motor; avisar: (t: strin
               <div>Perfil em uso: <b>{ativo ? ativo.nome : "nenhum (padrão do controle)"}</b></div>
             </dl>
             <p className="text-sm text-slate-400">Apertando agora: {apertados.length ? apertados.join(", ") : "nada"}</p>
-            {pad.mapping !== "standard" && <p className="rounded-xl border border-amber-400/40 bg-amber-400/10 p-3 text-sm">Esse controle chegou em modo genérico, então os botões podem estar trocados. Use “Configurar botões” para ensinar o Vortex onde cada um fica.</p>}
+            {pad.mapping !== "standard" && <p className="rounded-xl border border-amber-400/40 bg-amber-400/10 p-3 text-sm">Esse controle chegou em modo genérico, então os botões podem estar trocados. Use “Configurar botões” para ensinar o Vortexial onde cada um fica.</p>}
             <div className="flex flex-wrap gap-2 pt-1">
               <button data-foco className="botao primario" onClick={() => setAssistente(true)}>Configurar botões</button>
               {windows && <button data-foco className="botao" onClick={() => setLinks((v) => !v)}>Buscar driver</button>}
@@ -163,7 +163,7 @@ export function MeuControle({ motor, avisar }: { motor: Motor; avisar: (t: strin
 function ListaDeLinks({ c, abrir }: { c: { nome: string; vid: string; pid: string }; abrir: (u: string) => void }) {
   return (
     <div className="space-y-2 rounded-xl bg-black/20 p-3">
-      <p className="text-sm text-slate-300">Escolha onde procurar. O Vortex abre a página no navegador; o driver você baixa e instala por lá.</p>
+      <p className="text-sm text-slate-300">Escolha onde procurar. O Vortexial abre a página no navegador; o driver você baixa e instala por lá.</p>
       {linksDeDriver(c).map((l) => (
         <button key={l.url} data-foco className="block w-full rounded-lg bg-white/5 p-2 text-left" onClick={() => abrir(l.url)}>
           <span className="font-medium">{l.nome}</span><span className="block text-xs text-slate-400">{l.detalhe}</span>

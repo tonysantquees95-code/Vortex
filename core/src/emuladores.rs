@@ -324,14 +324,14 @@ fn shader_para(pl: &Plataforma, retroarch: &Path, filtro: &str) -> Option<PathBu
 /// Configuração automática que acompanha cada lançamento do RetroArch (vai em --appendconfig, sem mexer na configuração da pessoa).
 pub fn configuracao_retroarch(pl: &Plataforma, retroarch: &Path, cfg: &Configuracao) -> String {
     let mut l: Vec<String> = vec![
-        "# Gerado pelo Vortex: vale só para jogos abertos por ele; a sua configuração do RetroArch não é alterada.".into(),
+        "# Gerado pelo Vortexial: vale só para jogos abertos por ele; a sua configuração do RetroArch não é alterada.".into(),
         "video_fullscreen = \"true\"".into(),
         "video_windowed_fullscreen = \"true\"".into(),
         "video_vsync = \"true\"".into(),
         format!("video_smooth = \"{}\"", if cfg.filtro == "suave" { "true" } else { "false" }),
         "input_autodetect_enable = \"true\"".into(),
         "input_player1_analog_dpad_mode = \"1\"".into(),
-        // Start+Select abre o menu do RetroArch; segurar o atalho de saída fecha o jogo e volta ao Vortex
+        // Start+Select abre o menu do RetroArch; segurar o atalho de saída fecha o jogo e volta ao Vortexial
         "input_menu_toggle_gamepad_combo = \"4\"".into(),
         "input_quit_gamepad_combo = \"0\"".into(),
         "savestate_auto_save = \"true\"".into(),
@@ -395,7 +395,7 @@ fn plano_pc(rom: &Path, so: So) -> Result<Lancamento, String> {
     Ok(Lancamento { emulador: "pc".into(), programa: rom.to_path_buf(), args: Vec::new(), diretorio: dir, configuracao: None, nucleo: None })
 }
 
-/// Escolhe o emulador e monta o comando. `pasta_dados` é onde o Vortex guarda as configurações geradas para o RetroArch.
+/// Escolhe o emulador e monta o comando. `pasta_dados` é onde o Vortexial guarda as configurações geradas para o RetroArch.
 pub fn planejar(rom: &Path, plataforma_id: &str, instalados: &[Instalado], cfg: &Configuracao, amb: &Ambiente, pasta_dados: &Path) -> Result<Lancamento, String> {
     let pl = por_id(plataforma_id).ok_or_else(|| format!("Plataforma desconhecida: {plataforma_id}."))?;
     if !rom.exists() {
@@ -405,7 +405,7 @@ pub fn planejar(rom: &Path, plataforma_id: &str, instalados: &[Instalado], cfg: 
         return plano_pc(rom, amb.so);
     }
     if pl.tipo == Tipo::Android {
-        return Err("Jogos de Android abrem pelo Vortex no celular. No computador, use um emulador de Android.".into());
+        return Err("Jogos de Android abrem pelo Vortexial no celular. No computador, use um emulador de Android.".into());
     }
     let pref = cfg.preferidos.get(plataforma_id);
     let proprio = |id: &str| -> Option<(&Instalado, &Catalogo)> {
@@ -426,7 +426,7 @@ pub fn planejar(rom: &Path, plataforma_id: &str, instalados: &[Instalado], cfg: 
             fs::create_dir_all(p).map_err(|e| format!("Não consegui preparar a configuração do RetroArch: {e}"))?;
         }
         let mut texto_cfg = configuracao_retroarch(pl, &ra.programa, cfg);
-        // no motor do próprio Vortex os saves ficam em pastas conhecidas (para a nuvem); no RetroArch da pessoa nada muda
+        // no motor do próprio Vortexial os saves ficam em pastas conhecidas (para a nuvem); no RetroArch da pessoa nada muda
         let motor = pasta_dados.join("retroarch");
         if ra.programa.parent() == Some(motor.as_path()) {
             texto_cfg.push_str(&format!("savefile_directory = \"{}\"\nsavestate_directory = \"{}\"\n", motor.join("saves").to_string_lossy().replace('\\', "/"), motor.join("states").to_string_lossy().replace('\\', "/")));

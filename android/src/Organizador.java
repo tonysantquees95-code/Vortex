@@ -19,7 +19,7 @@ import java.util.Set;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
-/** Organizador automático (mesmo comportamento do Rust): acha jogos soltos, descompacta, guarda na pasta do Vortex, uma pasta por console, e registra para desfazer. */
+/** Organizador automático (mesmo comportamento do Rust): acha jogos soltos, descompacta, guarda na pasta do Vortexial, uma pasta por console, e registra para desfazer. */
 public class Organizador {
     public static final class Item {
         public final File origem, destino;

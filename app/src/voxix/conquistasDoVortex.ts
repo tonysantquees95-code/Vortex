@@ -1,4 +1,4 @@
-// Leva as conquistas do Vortex para o perfil do Voxix. Fica quieto sem sessão ou sem perfil no Voxix.
+// Leva as conquistas do Vortexial para o perfil do Voxix. Fica quieto sem sessão ou sem perfil no Voxix.
 import { SERVIDOR } from "./api.ts";
 import { sessaoGuardada } from "./conta.ts";
 

@@ -31,7 +31,7 @@ import java.io.File;
 public class VortexPlugin extends Plugin {
     private final Motor motor = new Motor(new Motor.Relogio() { public long agora() { return System.currentTimeMillis() / 1000; } });
 
-    /** Jogo aberto agora; quando o Vortex volta para a frente, a sessão fecha e o tempo é somado. */
+    /** Jogo aberto agora; quando o Vortexial volta para a frente, a sessão fecha e o tempo é somado. */
     private static String jogoAberto = null;
     private static long abertoEm = 0;
     private static volatile String jogandoTitulo = null;
@@ -75,7 +75,7 @@ public class VortexPlugin extends Plugin {
         return null;
     }
 
-    /** Abre o Voxix numa tela à parte (outra tarefa, com cartão próprio nos recentes); o Vortex continua rodando. Em tela dividida abre ao lado. */
+    /** Abre o Voxix numa tela à parte (outra tarefa, com cartão próprio nos recentes); o Vortexial continua rodando. Em tela dividida abre ao lado. */
     @PluginMethod
     public void abrirVoxix(PluginCall call) {
         try {
@@ -102,7 +102,7 @@ public class VortexPlugin extends Plugin {
                     // sem “Acesso a todos os arquivos” o Android mostra as pastas vazias e a busca não acha nada: avisa em vez de falhar calada
                     if ((comando.equals("organizar") || comando.equals("organizar_candidatos") || comando.equals("escanear") || comando.equals("escanear_sistema") || comando.equals("limpar") || comando.equals("adicionar_pasta")) && !temAcessoATudo()) {
                         pedirAcessoATudo();
-                        call.reject("Para achar seus jogos o Vortex precisa de “Acesso a todos os arquivos”. Liberei a tela de permissão: ligue para o Vortex, volte e toque em procurar de novo.");
+                        call.reject("Para achar seus jogos o Vortexial precisa de “Acesso a todos os arquivos”. Liberei a tela de permissão: ligue para o Vortexial, volte e toque em procurar de novo.");
                         return;
                     }
                     Object r;
@@ -206,7 +206,7 @@ public class VortexPlugin extends Plugin {
         return new JSONObject().put("aberto", true);
     }
 
-    /** Abre o Vindex (gerenciador de arquivos da Vetorial) direto numa pasta. Sem o Vindex instalado, devolve vindex=false. */
+    /** Abre o Vindexial (gerenciador de arquivos da Vetorial) direto numa pasta. Sem o Vindexial instalado, devolve vindex=false. */
     private Object abrirPasta(JSONObject a) throws Exception {
         String pasta = a.optString("pasta", "");
         if (pasta.isEmpty()) throw new Exception("Qual pasta abrir?");
@@ -234,7 +234,7 @@ public class VortexPlugin extends Plugin {
                 return r;
             }
             case "apps_android": {
-                // jogos de Android instalados, com o ícone de cada um (para a biblioteca "Android" do Vortex)
+                // jogos de Android instalados, com o ícone de cada um (para a biblioteca "Android" do Vortexial)
                 JSONArray r = new JSONArray();
                 for (android.content.pm.ApplicationInfo ai : pm.getInstalledApplications(0)) {
                     boolean jogo = Build.VERSION.SDK_INT >= 26 ? ai.category == android.content.pm.ApplicationInfo.CATEGORY_GAME : (ai.flags & android.content.pm.ApplicationInfo.FLAG_IS_GAME) != 0;
@@ -278,7 +278,7 @@ public class VortexPlugin extends Plugin {
                 return new JSONObject().put("servico", servicoAtivo());
             }
             case "controle_editar": {
-                if (!servicoAtivo()) throw new Exception("Ative o serviço “Vortex Controle” nas configurações de acessibilidade para posicionar os botões.");
+                if (!servicoAtivo()) throw new Exception("Ative o serviço “Vortexial Controle” nas configurações de acessibilidade para posicionar os botões.");
                 Intent i = pm.getLaunchIntentForPackage(a.getString("pacote"));
                 if (i == null) throw new Exception("Esse jogo não está mais instalado.");
                 i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -326,7 +326,7 @@ public class VortexPlugin extends Plugin {
             Plataformas.P p = Plataformas.porId(id);
             if (p == null || p.tipo.equals("pc") || p.tipo.equals("android")) continue;
             String estado, emulador = "";
-            if (p.nucleos.length > 0 && NucleosAndroid.arquivo(getContext(), p.nucleos[0]).isFile()) { estado = "pronto"; emulador = "Vortex (" + p.nucleos[0] + ")"; }
+            if (p.nucleos.length > 0 && NucleosAndroid.arquivo(getContext(), p.nucleos[0]).isFile()) { estado = "pronto"; emulador = "Vortexial (" + p.nucleos[0] + ")"; }
             else {
                 String app = null;
                 for (String[] e : EMULADORES) {
@@ -334,7 +334,7 @@ public class VortexPlugin extends Plugin {
                     if (instalado(e) != null) { app = e[1]; break; }
                 }
                 if (app != null) { estado = "pronto"; emulador = app; }
-                else if (p.nucleos.length > 0) { estado = "baixa"; emulador = "Vortex (" + p.nucleos[0] + ")"; }
+                else if (p.nucleos.length > 0) { estado = "baixa"; emulador = "Vortexial (" + p.nucleos[0] + ")"; }
                 else estado = "instalar";
             }
             String aviso = null;
@@ -356,7 +356,7 @@ public class VortexPlugin extends Plugin {
     private JSONObject preparar(JSONObject a) throws Exception {
         JSONObject j = (JSONObject) motor.executar("jogo", a);
         Plataformas.P p = Plataformas.porId(j.getString("plataforma"));
-        if (p == null || p.nucleos.length == 0) throw new Exception("Esse console ainda não tem motor embutido no Vortex.");
+        if (p == null || p.nucleos.length == 0) throw new Exception("Esse console ainda não tem motor embutido no Vortexial.");
         boolean baixou = NucleosAndroid.garantir(getContext(), p.nucleos[0]);
         if (NucleosAndroid.garantirSistema(getContext(), p.nucleos[0])) baixou = true;
         return new JSONObject().put("nucleo", p.nucleos[0]).put("baixou", baixou);
@@ -369,7 +369,7 @@ public class VortexPlugin extends Plugin {
         File rom = new File(j.getString("caminho"));
         if (!rom.isFile()) throw new Exception("O arquivo deste jogo não foi encontrado.");
         Plataformas.P p = Plataformas.porId(plat);
-        // preferência: o motor embutido do próprio Vortex (sem instalar emulador)
+        // preferência: o motor embutido do próprio Vortexial (sem instalar emulador)
         if (p != null && p.nucleos.length > 0 && NucleosAndroid.arquivo(getContext(), p.nucleos[0]).isFile()) {
             Intent jogo = new Intent(getContext(), JogoActivity.class);
             jogo.putExtra("rom", rom.getAbsolutePath()).putExtra("nucleo", p.nucleos[0]).putExtra("plataforma", p.id).putExtra("id", j.getString("id"));
@@ -379,7 +379,7 @@ public class VortexPlugin extends Plugin {
             jogoAberto = j.getString("id");
             abertoEm = System.currentTimeMillis();
             comecarPresenca(j.optString("titulo", ""), "android", jogoAberto);
-            return new JSONObject().put("pid", 0).put("emulador", "Vortex").put("nucleo", p.nucleos[0]).put("modo_jogo", false);
+            return new JSONObject().put("pid", 0).put("emulador", "Vortexial").put("nucleo", p.nucleos[0]).put("modo_jogo", false);
         }
         String[] escolhido = null;
         String pacote = null;
@@ -421,7 +421,7 @@ public class VortexPlugin extends Plugin {
         return new JSONObject().put("pid", 0).put("emulador", escolhido[1]).put("nucleo", escolhido[4].equals("retroarch") ? p.nucleos[0] : JSONObject.NULL).put("modo_jogo", false);
     }
 
-    /** Voltou para o Vortex: o jogo fechou (ou o jogador voltou), então fecha a sessão. */
+    /** Voltou para o Vortexial: o jogo fechou (ou o jogador voltou), então fecha a sessão. */
     @Override
     protected void handleOnResume() {
         super.handleOnResume();
@@ -467,7 +467,7 @@ public class VortexPlugin extends Plugin {
         }
         if (!podeInstalar()) {
             pedirTelaInstalar();
-            call.reject("Libere “Instalar apps desconhecidos” para o Vortex na tela que abriu e toque em Atualizar de novo.");
+            call.reject("Libere “Instalar apps desconhecidos” para o Vortexial na tela que abriu e toque em Atualizar de novo.");
             return;
         }
         getBridge().execute(new Runnable() {
@@ -512,7 +512,7 @@ public class VortexPlugin extends Plugin {
         });
     }
 
-    // ---- Atualização em duas etapas (igual à Vênus): baixar com barra de andamento e instalar quando a pessoa tocar.
+    // ---- Atualização em duas etapas (igual à Valenial AI): baixar com barra de andamento e instalar quando a pessoa tocar.
     private volatile String atuEstado = "parada";
     private volatile long atuFeitos = 0, atuTotal = 0;
     private volatile String atuErro = "";
@@ -531,7 +531,7 @@ public class VortexPlugin extends Plugin {
         }
         if (!podeInstalar()) {
             pedirTelaInstalar();
-            call.reject("Libere “Instalar apps desconhecidos” para o Vortex na tela que abriu e toque em Baixar de novo.");
+            call.reject("Libere “Instalar apps desconhecidos” para o Vortexial na tela que abriu e toque em Baixar de novo.");
             return;
         }
         if ("baixando".equals(atuEstado)) { call.resolve(); return; }
@@ -625,7 +625,7 @@ public class VortexPlugin extends Plugin {
             JSONArray l = new JSONArray();
             l.put(permissao("arquivos", "Acesso a todos os arquivos", "Para achar os seus jogos retrô no aparelho (Roms, Download, cartão SD) e guardar cada um na pasta do console.", true, temAcessoATudo()));
             l.put(permissao("controle", "Serviço de controle (acessibilidade)", "Opcional: transforma os botões do controle em toques na tela dos jogos de Android que não têm suporte a controle. Não lê o conteúdo da tela.", false, servicoAtivo()));
-            l.put(permissao("instalar", "Instalar apps desconhecidos", "Opcional: deixa o Vortex abrir a instalação das próprias atualizações.", false, podeInstalar()));
+            l.put(permissao("instalar", "Instalar apps desconhecidos", "Opcional: deixa o Vortexial abrir a instalação das próprias atualizações.", false, podeInstalar()));
             JSObject r = new JSObject();
             r.put("lista", l);
             call.resolve(r);
@@ -655,7 +655,7 @@ public class VortexPlugin extends Plugin {
     public void escolherPasta(PluginCall call) {
         if (!temAcessoATudo()) {
             pedirAcessoATudo();
-            call.reject("Libere “Acesso a todos os arquivos” para o Vortex nas configurações que abriram e tente de novo.");
+            call.reject("Libere “Acesso a todos os arquivos” para o Vortexial nas configurações que abriram e tente de novo.");
             return;
         }
         Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
@@ -740,7 +740,7 @@ public class VortexPlugin extends Plugin {
         });
     }
 
-    /** Baixa para a pasta do Vortex no aparelho (Android/data/…/files/Drive/<pasta>), que o Vortex já lê sem permissão extra. */
+    /** Baixa para a pasta do Vortexial no aparelho (Android/data/…/files/Drive/<pasta>), que o Vortexial já lê sem permissão extra. */
     @PluginMethod
     public void driveBaixar(final PluginCall call) {
         final String pasta = call.getString("pasta", ""), nome = call.getString("nome", "");

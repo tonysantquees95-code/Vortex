@@ -12,7 +12,7 @@ const PORTAIS: Portal[] = [
   { nome: "Google Play Jogos", url: "https://play.google.com/store/games", detalhe: "Jogos para Android" },
 ];
 
-/** Atalhos para as lojas: abrem no navegador, onde a pessoa entra com a própria conta. O Vortex não vê senha nenhuma. */
+/** Atalhos para as lojas: abrem no navegador, onde a pessoa entra com a própria conta. O Vortexial não vê senha nenhuma. */
 export function Portais({ motor, avisar }: { motor: Motor; avisar: (t: string) => void }) {
   const lista = PORTAIS.filter((p) => !p.so || p.so === motor.plataforma);
   return (

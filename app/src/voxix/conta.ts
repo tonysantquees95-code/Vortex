@@ -1,4 +1,4 @@
-// Login com o Vetorial ID (a mesma conta da Vênus, Vindex e Vortex).
+// Login com o Vetorial ID (a mesma conta da Valenial AI, Vindexial e Vortexial).
 import { SERVIDOR, chamar, ErroApi } from "./api";
 
 export interface Sessao { token: string; email: string; nome: string }

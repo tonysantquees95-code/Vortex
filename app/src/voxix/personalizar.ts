@@ -15,7 +15,7 @@ export const TEMAS: Tema[] = [
 export type ModoLuz = "rgb" | "branca" | "cor";
 export const MODOS_LUZ: { id: ModoLuz; nome: string; dica: string }[] = [
   { id: "rgb", nome: "RGB colorido", dica: "Vermelho, verde e azul correndo e mudando de cor." },
-  { id: "branca", nome: "Branca", dica: "Faixas brancas, como no Velox." },
+  { id: "branca", nome: "Branca", dica: "Faixas brancas, como no Vixial." },
   { id: "cor", nome: "Minha cor", dica: "Faixas na cor que você escolher." },
 ];
 export interface Luz { modo: ModoLuz; cor: string }

@@ -184,7 +184,7 @@ public class MotorTeste {
         JSONArray ps = (JSONArray) run.apply("pastas", new JSONObject());
         boolean tem = false;
         for (int i = 0; i < ps.length(); i++) if (ps.getString(i).equals(vortex.getPath())) tem = true;
-        confere(tem, "pasta do Vortex entrou na biblioteca");
+        confere(tem, "pasta do Vortexial entrou na biblioteca");
         JSONObject d = (JSONObject) run.apply("organizar_desfazer", new JSONObject());
         confere(d.getInt("devolvidos") == 3 && new File(solto, "psx/Crash.bin").exists() && new File(solto, "Sonic (USA).md").exists(), "desfazer devolve os arquivos soltos (" + d.getInt("devolvidos") + ")");
         // loja: baixa (servidor falso), confere a assinatura, organiza e marca como instalado
@@ -277,7 +277,7 @@ public class MotorTeste {
         Nuvem.Rede ponte = (metodo, caminho, token, corpo, base) -> caminho.startsWith("/vortex/fila?plataforma=android")
                 ? new Nuvem.Resposta(200, "{\"pedidos\":[{\"id\":\"aaaaaaaaaaaaaaaaaaaaaaaa\",\"comando\":\"abrir_jogo\",\"argumento\":\"Zelda\"}]}".getBytes(), -1)
                 : new Nuvem.Resposta(200, "{}".getBytes(), -1);
-        confere(Nuvem.fila(ponte, dA).getJSONArray("pedidos").getJSONObject(0).getString("argumento").equals("Zelda"), "ponte: busca o pedido da Vênus");
+        confere(Nuvem.fila(ponte, dA).getJSONArray("pedidos").getJSONObject(0).getString("argumento").equals("Zelda"), "ponte: busca o pedido da Valenial AI");
         Nuvem.responder(ponte, dA, "aaaaaaaaaaaaaaaaaaaaaaaa", true, "Abri Zelda.");
         boolean recusouId = false; try { Nuvem.responder(ponte, dA, "../x", true, ""); } catch (Exception e) { recusouId = true; }
         confere(recusouId, "ponte: id estranho é recusado");

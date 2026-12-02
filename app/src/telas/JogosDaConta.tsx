@@ -24,7 +24,7 @@ export function JogosDaConta({ conta, jogos, plats, aoProcurar }: { conta?: Cont
       </button>
       {aberto && (
         <>
-          <p className="mt-2 text-sm text-slate-300">Esses jogos têm progresso salvo na sua conta. Coloque o mesmo arquivo do jogo numa das suas pastas deste aparelho e o Vortex continua de onde você parou. O Vortex não envia nem baixa jogos: só o save.</p>
+          <p className="mt-2 text-sm text-slate-300">Esses jogos têm progresso salvo na sua conta. Coloque o mesmo arquivo do jogo numa das suas pastas deste aparelho e o Vortexial continua de onde você parou. O Vortexial não envia nem baixa jogos: só o save.</p>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
             {lista.map((j) => (
               <li key={j.chave} className="rounded-xl border border-white/10 bg-white/5 px-4 py-3">

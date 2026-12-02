@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { LogoVortex } from "./LogoVortex";
 import { Vortice } from "../Vortice";
 
-/** Abertura: o app é puxado para dentro de um vórtice 3D e o nome VORTEX surge num clarão. Qualquer toque ou tecla pula. */
+/** Abertura: o app é puxado para dentro de um vórtice 3D e o nome VORTEXIAL surge num clarão. Qualquer toque ou tecla pula. */
 export function Abertura({ aoTerminar }: { aoTerminar: () => void }) {
   const [saindo, setSaindo] = useState(false);
   useEffect(() => {

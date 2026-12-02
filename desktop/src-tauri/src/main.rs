@@ -29,7 +29,7 @@ async fn motor(app: tauri::AppHandle, comando: String, args: Value) -> Result<Va
         .map_err(|e| e.to_string())?
 }
 
-/// Atualização do próprio Vortex no Windows: baixa o instalador (só do GitHub), confere o SHA-256, instala em silêncio e reabre.
+/// Atualização do próprio Vortexial no Windows: baixa o instalador (só do GitHub), confere o SHA-256, instala em silêncio e reabre.
 #[tauri::command]
 fn instalar_atualizacao(url: String, sha256: String) -> Result<(), String> {
     if !cfg!(windows) {
@@ -60,7 +60,7 @@ fn instalar_atualizacao(url: String, sha256: String) -> Result<(), String> {
         .env("V_APP", &atual)
         .spawn()
         .map_err(|e| format!("Não consegui iniciar a atualização: {e}"))?;
-    // dá um respiro para o PowerShell começar e fecha o Vortex (o instalador também fecharia, mas assim não trava)
+    // dá um respiro para o PowerShell começar e fecha o Vortexial (o instalador também fecharia, mas assim não trava)
     std::thread::spawn(|| {
         std::thread::sleep(std::time::Duration::from_secs(20));
         std::process::exit(0);
@@ -68,7 +68,7 @@ fn instalar_atualizacao(url: String, sha256: String) -> Result<(), String> {
     Ok(())
 }
 
-// ---- Atualização em duas etapas (igual à Vênus): baixar com barra de andamento e, depois, instalar quando a pessoa escolher.
+// ---- Atualização em duas etapas (igual à Valenial AI): baixar com barra de andamento e, depois, instalar quando a pessoa escolher.
 struct Baixando {
     filho: std::process::Child,
     saida: std::path::PathBuf,
@@ -157,7 +157,7 @@ fn progresso_atualizacao() -> ProgressoAtualizacao {
     }
 }
 
-/// Instala o que já foi baixado: instalador em silêncio e o Vortex abre de novo sozinho.
+/// Instala o que já foi baixado: instalador em silêncio e o Vortexial abre de novo sozinho.
 #[tauri::command]
 fn instalar_atualizacao_baixada() -> Result<(), String> {
     let arquivo = BAIXADA.lock().map_err(|_| "Estado da atualização indisponível.".to_string())?.clone().ok_or("Ainda não há atualização baixada.")?;
@@ -182,7 +182,7 @@ fn instalar_atualizacao_baixada() -> Result<(), String> {
     Ok(())
 }
 
-/// Abre o Voxix numa janela própria, ao lado do Vortex (o Vortex continua rodando). Se já está aberta, só traz para a frente.
+/// Abre o Voxix numa janela própria, ao lado do Vortexial (o Vortexial continua rodando). Se já está aberta, só traz para a frente.
 #[tauri::command]
 async fn abrir_voxix(app: tauri::AppHandle) -> Result<(), String> {
     if let Some(j) = app.get_webview_window("voxix") {
@@ -202,7 +202,7 @@ async fn abrir_voxix(app: tauri::AppHandle) -> Result<(), String> {
 fn main() {
     tauri::Builder::default()
         .setup(|app| {
-            // quando o jogo fecha, o Vortex volta para a frente com o foco: sem isso o controle só volta a ser lido depois de um clique
+            // quando o jogo fecha, o Vortexial volta para a frente com o foco: sem isso o controle só volta a ser lido depois de um clique
             let h = app.handle().clone();
             vortex_core::api::definir_ao_fechar_jogo(move || {
                 if let Some(j) = h.get_webview_window("main") {
@@ -217,7 +217,7 @@ fn main() {
         .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![motor, instalar_atualizacao, baixar_atualizacao, progresso_atualizacao, instalar_atualizacao_baixada, abrir_voxix])
         .on_window_event(|janela, evento| {
-            // fechar o Vortex fecha o Voxix junto; fechar só o Voxix não mexe no Vortex
+            // fechar o Vortexial fecha o Voxix junto; fechar só o Voxix não mexe no Vortexial
             if janela.label() == "main" {
                 if let tauri::WindowEvent::CloseRequested { .. } = evento {
                     if let Some(v) = janela.app_handle().get_webview_window("voxix") { let _ = v.close(); }
@@ -225,7 +225,7 @@ fn main() {
             }
         })
         .run(tauri::generate_context!())
-        .expect("não foi possível iniciar o Vortex");
+        .expect("não foi possível iniciar o Vortexial");
 }
 
 #[cfg(test)]

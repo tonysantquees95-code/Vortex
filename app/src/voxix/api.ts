@@ -1,4 +1,4 @@
-// Conversa com o servidor da Vênus (Vetorial ID + rotas /voxix).
+// Conversa com o servidor da Valenial AI (Vetorial ID + rotas /voxix).
 export const SERVIDOR = "https://venus-servidor.tonysantquees95.workers.dev";
 
 export class ErroApi extends Error {

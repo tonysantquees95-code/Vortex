@@ -11,11 +11,11 @@ type Passo = { id: string; titulo: string; texto: string };
 /** Configuração inicial, uma tela por vez: permissões → busca de jogos → aparência → conta → pronto. */
 export function Configuracao({ motor, tema, aoMudarTema, avisar, aoMudarBiblioteca, aoTerminar }: { motor: Motor; tema: Tema; aoMudarTema: (t: Tema) => void; avisar: (t: string) => void; aoMudarBiblioteca: () => void; aoTerminar: () => void }) {
   const passos: Passo[] = [
-    { id: "permissoes", titulo: "Permissões", texto: "Para funcionar direito o Vortex precisa de algumas liberações do aparelho. Toque em Liberar, ative na tela que abrir e volte." },
-    { id: "jogos", titulo: "Buscar seus jogos", texto: "O Vortex procura as ROMs que você já tem e organiza por console. Se elas estiverem em outra pasta, adicione-a." },
+    { id: "permissoes", titulo: "Permissões", texto: "Para funcionar direito o Vortexial precisa de algumas liberações do aparelho. Toque em Liberar, ative na tela que abrir e volte." },
+    { id: "jogos", titulo: "Buscar seus jogos", texto: "O Vortexial procura as ROMs que você já tem e organiza por console. Se elas estiverem em outra pasta, adicione-a." },
     { id: "aparencia", titulo: "Deixe com a sua cara", texto: "Escolha a cor e o estilo. Dá para mudar depois em Ajustes › Personalização." },
-    ...(motor.conta ? [{ id: "conta", titulo: "Conta Vetorial ID", texto: "Obrigatória e grátis: o Vetorial ID também guarda os saves na nuvem e liga com a Vênus." }] : []),
-    { id: "pronto", titulo: "Tudo pronto", texto: "Seu Vortex está configurado. Boa jogatina!" },
+    ...(motor.conta ? [{ id: "conta", titulo: "Conta Vetorial ID", texto: "Obrigatória e grátis: o Vetorial ID também guarda os saves na nuvem e liga com a Valenial AI." }] : []),
+    { id: "pronto", titulo: "Tudo pronto", texto: "Seu Vortexial está configurado. Boa jogatina!" },
   ];
   const [i, setI] = useState(0);
     const p = passos[i];
@@ -37,7 +37,7 @@ export function Configuracao({ motor, tema, aoMudarTema, avisar, aoMudarBibliote
           {p.id === "jogos" && <TelaJogos motor={motor} avisar={avisar} aoMudarBiblioteca={aoMudarBiblioteca} />}
           {p.id === "aparencia" && <TelaAparencia tema={tema} aoMudar={aoMudarTema} />}
           {p.id === "conta" && motor.conta && <ContaVetorial motor={motor} avisar={avisar} />}
-          {p.id === "pronto" && <div className="vidro p-6 text-center text-lg">Os jogos que o Vortex achou já estão na sua biblioteca. A loja tem jogos gratuitos e liberados pelos autores.</div>}
+          {p.id === "pronto" && <div className="vidro p-6 text-center text-lg">Os jogos que o Vortexial achou já estão na sua biblioteca. A loja tem jogos gratuitos e liberados pelos autores.</div>}
         </div>
         <div className="flex items-center justify-between gap-3">
           <button data-foco className="botao" disabled={i === 0} onClick={() => setI(i - 1)}>‹ Voltar</button>

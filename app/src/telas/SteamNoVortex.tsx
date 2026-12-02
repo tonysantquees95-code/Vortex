@@ -5,7 +5,7 @@ interface JogoSteam { appid: number; nome: string; minutos: number }
 const capa = (id: number) => `https://cdn.cloudflare.steamstatic.com/steam/apps/${id}/library_600x900.jpg`;
 const horas = (m: number) => (m >= 60 ? `${Math.round(m / 60)} h jogadas` : m > 0 ? `${m} min jogados` : "nunca jogado");
 
-/** Biblioteca da Steam por dentro do Vortex: entra com a Steam no navegador, lista os jogos e abre/instala pelo app da Steam (Windows). */
+/** Biblioteca da Steam por dentro do Vortexial: entra com a Steam no navegador, lista os jogos e abre/instala pelo app da Steam (Windows). */
 export function SteamNoVortex({ motor, avisar }: { motor: Motor; avisar: (t: string) => void }) {
   const conta = motor.conta;
   const [ligada, setLigada] = useState<boolean | null>(null);
@@ -33,7 +33,7 @@ export function SteamNoVortex({ motor, avisar }: { motor: Motor; avisar: (t: str
       const { url } = await conta.pedir<{ url: string }>("POST", "/vortex/steam/iniciar");
       await motor.abrirUrl(url);
       setAguardando(true);
-      avisar("Entre na Steam no navegador e volte para o Vortex.");
+      avisar("Entre na Steam no navegador e volte para o Vortexial.");
       for (let i = 0; i < 60 && vivo.current; i++) {
         await new Promise((r) => setTimeout(r, 3000));
         const s = await conta.pedir<{ ligado: boolean }>("GET", "/vortex/steam").catch(() => ({ ligado: false }));
@@ -54,7 +54,7 @@ export function SteamNoVortex({ motor, avisar }: { motor: Motor; avisar: (t: str
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button data-foco className="text-left" onClick={() => ligada && setAberta(!aberta)}>
           <span className="text-lg font-black">Minha biblioteca Steam{jogos ? <span className="ml-2 text-base font-semibold text-slate-400">{jogos.length}</span> : null}</span>
-          {!ligada && <div className="text-sm text-slate-300">Entre com a Steam (no navegador, o Vortex nunca vê a sua senha) para ver e abrir seus jogos aqui.</div>}
+          {!ligada && <div className="text-sm text-slate-300">Entre com a Steam (no navegador, o Vortexial nunca vê a sua senha) para ver e abrir seus jogos aqui.</div>}
         </button>
         <div className="flex gap-2">
           {!ligada ? <button data-foco className="botao primario" disabled={aguardando} onClick={entrar}>{aguardando ? "Aguardando a Steam…" : "Entrar com a Steam"}</button> : (

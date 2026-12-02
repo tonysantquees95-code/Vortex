@@ -1,4 +1,4 @@
-// Aparência do Vortex: cores, brilho, fundo e animações. Tudo guardado no próprio aparelho e aplicado por variáveis de CSS.
+// Aparência do Vortexial: cores, brilho, fundo e animações. Tudo guardado no próprio aparelho e aplicado por variáveis de CSS.
 import { limparDisposicoes, type Escolha } from "./controlesVirtuais.ts";
 export interface Predefinida { id: string; nome: string; principal: string; segunda: string }
 
@@ -18,7 +18,7 @@ export type Fundo = "console" | "aurora" | "grade" | "circuito" | "pontos" | "li
 export const FUNDOS_VALIDOS: Fundo[] = ["console", "aurora", "grade", "circuito", "pontos", "liso", "foto", "capa", "crt", "vidro", "preto"];
 export type Formato = "futurista" | "redondo";
 export type TamanhoCartas = "pequeno" | "medio" | "grande";
-/** Espessura do traço de todos os ícones do Vortex. */
+/** Espessura do traço de todos os ícones do Vortexial. */
 export type Traco = "fino" | "medio" | "grosso";
 export const TRACOS: Record<Traco, number> = { fino: 1.3, medio: 1.8, grosso: 2.5 };
 /** Modelo dos botões virtuais na tela do jogo (Android). */
@@ -138,7 +138,7 @@ export function aplicarTema(t: Tema, raiz: HTMLElement = document.documentElemen
 export interface TemaPronto { id: string; nome: string; descricao: string; ajustes: Partial<Pick<Tema, "cor" | "fundo" | "formato" | "cartas" | "icones" | "brilho" | "luz" | "luzCor" | "animacoes">> }
 
 export const TEMAS_PRONTOS: TemaPronto[] = [
-  { id: "arcade", nome: "Arcade neon", descricao: "O visual clássico do Vortex: vermelho, neon e cantos cortados.", ajustes: { cor: "vermelho", fundo: "console", formato: "futurista", cartas: "medio", icones: "medio", brilho: 70, luz: "padrao", animacoes: true } },
+  { id: "arcade", nome: "Arcade neon", descricao: "O visual clássico do Vortexial: vermelho, neon e cantos cortados.", ajustes: { cor: "vermelho", fundo: "console", formato: "futurista", cartas: "medio", icones: "medio", brilho: 70, luz: "padrao", animacoes: true } },
   { id: "sala", nome: "Console de sala", descricao: "Cartas grandes e cantos redondos, para jogar do sofá.", ajustes: { cor: "azul", fundo: "console", formato: "redondo", cartas: "grande", icones: "medio", brilho: 45, luz: "branca", animacoes: true } },
   { id: "cinema", nome: "Cinema", descricao: "A arte do jogo ocupa a tela; luz suave e discreta.", ajustes: { cor: "roxo", fundo: "console", formato: "redondo", cartas: "grande", icones: "fino", brilho: 30, luz: "branca", animacoes: true } },
   { id: "minimo", nome: "Minimalista", descricao: "Limpo e rápido: fundo liso, ícones finos, sem enfeite.", ajustes: { cor: "ciano", fundo: "liso", formato: "redondo", cartas: "pequeno", icones: "fino", brilho: 15, luz: "branca", animacoes: false } },

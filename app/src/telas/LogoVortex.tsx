@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-/** Letras VORTEX no mesmo estilo chanfrado da marca VX do Velox: corpo escuro, borda acesa e neons correndo em volta de cada letra. */
+/** Letras VORTEXIAL no mesmo estilo chanfrado da marca VX do Vixial: corpo escuro, borda acesa e neons correndo em volta de cada letra. */
 const LETRAS: { x: number; d: string[]; furos?: string[] }[] = [
   { x: 0, d: ["M0 0 L64 0 L110 124 L156 0 L220 0 L142 190 L78 190 Z"] },
   { x: 244, d: ["M40 0 H180 L220 40 V150 L180 190 H40 L0 150 V40 Z"], furos: ["M84 52 H136 L156 72 V118 L136 138 H84 L64 118 V72 Z"] },
@@ -16,7 +16,7 @@ export function LogoVortex({ className = "", brilho = true }: { className?: stri
   const paths = LETRAS.map((l) => ({ x: l.x, d: [...l.d, ...(l.furos ?? [])].join(" ") }));
   const todas = (att: Record<string, string | number> = {}) => paths.map((p, i) => <path key={i} d={p.d} transform={`translate(${p.x} 0)`} fillRule="evenodd" {...att} />);
   return (
-    <svg className={`vx-logo ${className}`} viewBox="-14 -14 1443 218" role="img" aria-label="VORTEX">
+    <svg className={`vx-logo ${className}`} viewBox="-14 -14 1443 218" role="img" aria-label="VORTEXIAL">
       <defs>
         <linearGradient id={`${id}c`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3a1f26" /><stop offset=".55" stopColor="#1a0d12" /><stop offset="1" stopColor="#0a0508" /></linearGradient>
         <clipPath id={`${id}k`}>{todas()}</clipPath>

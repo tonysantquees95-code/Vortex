@@ -106,7 +106,7 @@ async function abrir(browser, w, h, modo) {
 /** Atalhos para os cenários. */
 const ajuda = {
   /** Abre uma aba do app: pela barra lateral (tela larga) ou pelo menu (celular). */
-  /** Abre uma seção do Vortex pelo dock (as seções ficam em <nav aria-label="Seções">). */
+  /** Abre uma seção do Vortexial pelo dock (as seções ficam em <nav aria-label="Seções">). */
   async aba(p, rotulo) {
     const dock = p.locator("nav.dock").first();
     const b = dock.getByRole("button", { name: rotulo, exact: true });

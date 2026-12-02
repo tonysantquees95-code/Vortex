@@ -62,7 +62,7 @@ function JogosDeAndroid({ controles, avisar }: { controles: Ponte; avisar: (t: s
 
   return (
     <div className="mx-auto max-w-3xl space-y-4">
-      <p className="text-slate-300">Para jogos de Android que não funcionam com controle: o Vortex transforma os botões do controle em toques na tela, no lugar que você escolher.</p>
+      <p className="text-slate-300">Para jogos de Android que não funcionam com controle: o Vortexial transforma os botões do controle em toques na tela, no lugar que você escolher.</p>
       {!servico && <AvisoServico aoAbrir={() => tente(controles.abrirAcessibilidade)} />}
       {jogos === null ? <p className="text-slate-400">Procurando jogos instalados…</p> : jogos.length === 0 ? <p className="text-slate-400">Nenhum jogo de Android encontrado neste aparelho.</p> : jogos.map((j) => (
         <button key={j.pacote} data-foco className="flex w-full items-center justify-between rounded-xl bg-white/5 p-3 text-left" onClick={() => setAberto(j)}>
@@ -77,7 +77,7 @@ function JogosDeAndroid({ controles, avisar }: { controles: Ponte; avisar: (t: s
 function AvisoServico({ aoAbrir }: { aoAbrir: () => void }) {
   return (
     <div className="rounded-xl border border-amber-400/40 bg-amber-400/10 p-3 text-sm">
-      <p>Falta ativar o serviço <b>Vortex Controle</b> em Acessibilidade. Ele só serve para tocar na tela por você quando o controle é apertado; não lê nada do que aparece.</p>
+      <p>Falta ativar o serviço <b>Vortexial Controle</b> em Acessibilidade. Ele só serve para tocar na tela por você quando o controle é apertado; não lê nada do que aparece.</p>
       <button data-foco className="botao mt-2" onClick={aoAbrir}>Abrir configurações de acessibilidade</button>
     </div>
   );

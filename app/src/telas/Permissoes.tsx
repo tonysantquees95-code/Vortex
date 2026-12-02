@@ -12,7 +12,7 @@ export function Permissoes({ motor, avisar, aoMudar }: { motor: Motor; avisar: (
     return () => { window.removeEventListener("focus", atualizar); document.removeEventListener("visibilitychange", atualizar); };
   }, [atualizar]);
   if (!lista) return <p className="text-slate-400">Conferindo…</p>;
-  if (!lista.length) return <div className="vidro p-4 text-slate-300">Neste aparelho o Vortex não precisa de nenhuma permissão especial.</div>;
+  if (!lista.length) return <div className="vidro p-4 text-slate-300">Neste aparelho o Vortexial não precisa de nenhuma permissão especial.</div>;
   return (
     <div className="grid gap-3">
       {lista.map((p) => (

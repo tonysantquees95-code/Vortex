@@ -37,7 +37,7 @@ export function ContaVetorial({ motor, avisar }: { motor: Motor; avisar: (t: str
   if (!estado.logado) {
     return (
       <div className="vidro grid gap-3 p-4">
-        <p className="text-sm text-slate-300">Entre com a sua conta Vetorial ID (a mesma da Vênus) para liberar o Vortex e guardar os saves na nuvem. Até 3 aparelhos vinculados, 2 ao mesmo tempo.</p>
+        <p className="text-sm text-slate-300">Entre com a sua conta Vetorial ID (a mesma da Valenial AI) para liberar o Vortexial e guardar os saves na nuvem. Até 3 aparelhos vinculados, 2 ao mesmo tempo.</p>
         <input className="campo" type="email" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} />
         <input className="campo" type="password" placeholder="Senha" value={senha} onChange={(e) => setSenha(e.target.value)} />
         <div><button data-foco className="botao primario" disabled={ocupado || !email || !senha} onClick={() => tente(async () => { setEstado(await conta.entrar(email, senha)); setSenha(""); })}>{ocupado ? "Entrando…" : "Entrar"}</button></div>
@@ -97,7 +97,7 @@ const POSICOES: [PosicaoGameBar, string][] = [["oculta", "Escondida"], ["topo", 
 const MODOS: [ModoDesempenho, string, string][] = [["economico", "Econômico", "Tela em 60 Hz e brilho menor: dura mais."], ["normal", "Normal", "Do jeito que o aparelho já faz."], ["turbo", "Turbo", "Taxa de atualização máxima e prioridade alta."]];
 const ITENS_GB: [keyof ConfigGameBar, string, string][] = [
   ["fps", "FPS", "Quadros por segundo reais do jogo (e o da tela entre parênteses)."],
-  ["cpu", "CPU", "Uso de processador só do Vortex."],
+  ["cpu", "CPU", "Uso de processador só do Vortexial."],
   ["gpu", "GPU", "Aparece só nos aparelhos que deixam ler o uso da GPU."],
   ["ram", "Memória", "Memória livre do aparelho."],
   ["temp", "Temperatura", "Temperatura da bateria."],
@@ -105,7 +105,7 @@ const ITENS_GB: [keyof ConfigGameBar, string, string][] = [
   ["ping", "Conexão", "Tempo de resposta da internet (ping)."],
 ];
 
-/** Game Bar: barra de status por cima do jogo (só nos jogos abertos dentro do Vortex), com troca rápida de modo. */
+/** Game Bar: barra de status por cima do jogo (só nos jogos abertos dentro do Vortexial), com troca rápida de modo. */
 export function TelaGameBar({ motor, avisar }: { motor: Motor; avisar: Avisar }) {
   const [cfg, setCfg] = useState<ConfigGameBar | null>(null);
   useEffect(() => { motor.gameBar?.().then(setCfg).catch(() => {}); }, [motor]);
@@ -142,7 +142,7 @@ const NOMES_FILTRO: Record<FiltroDeImagem, [string, string]> = {
   nenhum: ["Pixels puros", "Sem nenhum filtro: cada pixel do jogo nítido."],
 };
 
-/** Windows: o que o Vortex pede ao RetroArch em cada jogo (filtro de imagem e retroceder) e os atalhos que já vêm nele. */
+/** Windows: o que o Vortexial pede ao RetroArch em cada jogo (filtro de imagem e retroceder) e os atalhos que já vêm nele. */
 function AjustesDoJogo({ motor, avisar }: { motor: Motor; avisar: Avisar }) {
   const api = motor.ajustesDeJogo!;
   const [a, setA] = useState<AjustesDeJogo | null>(null);
@@ -152,7 +152,7 @@ function AjustesDoJogo({ motor, avisar }: { motor: Motor; avisar: Avisar }) {
   return (
     <section className="vidro grid gap-3 p-4">
       <h3 className="text-lg font-bold text-cyan-100/90">Dentro do jogo</h3>
-      <p className="text-sm text-slate-300">Vale para os jogos abertos pelo Vortex. Feche e abra o jogo depois de mudar.</p>
+      <p className="text-sm text-slate-300">Vale para os jogos abertos pelo Vortexial. Feche e abra o jogo depois de mudar.</p>
       <div className="grid gap-2">
         <span className="text-sm font-semibold text-slate-200">Filtro de imagem</span>
         <div className="flex flex-wrap gap-2">
@@ -190,7 +190,7 @@ export function TelaEmuladores({ motor, avisar }: { motor: Motor; avisar?: Avisa
       </div>
     )}
     <div className="vidro grid gap-2 p-4">
-      {emu?.instalados.length ? emu.instalados.map((e) => <div key={e.id}><span className="font-semibold">{e.nome}</span> <span className="text-sm text-slate-400">· {e.plataformas.length} plataformas</span></div>) : <p className="text-slate-400">Nenhum emulador encontrado ainda. O Vortex baixa o motor de cada console sozinho na primeira vez que você abre um jogo.</p>}
+      {emu?.instalados.length ? emu.instalados.map((e) => <div key={e.id}><span className="font-semibold">{e.nome}</span> <span className="text-sm text-slate-400">· {e.plataformas.length} plataformas</span></div>) : <p className="text-slate-400">Nenhum emulador encontrado ainda. O Vortexial baixa o motor de cada console sozinho na primeira vez que você abre um jogo.</p>}
     </div>
     </div>
   );
@@ -325,7 +325,7 @@ export function TelaJogos({ motor, avisar, aoMudarBiblioteca, plats = [], oculto
     <div className="grid gap-6">
       <section className="grid gap-3">
         <h3 className="text-lg font-bold text-cyan-100/90">Buscar jogos</h3>
-        <Interruptor ligado={auto} rotulo="Achar e organizar jogos sozinho" detalhe="Ao abrir, o Vortex procura jogos retrô soltos (Download, Roms, Games, pastas com nome de console), descompacta (ZIP, 7z e RAR) e guarda cada um na pasta do console." aoMudar={(v) => { setAuto(v); definirOrganizarAutomatico(v); }} />
+        <Interruptor ligado={auto} rotulo="Achar e organizar jogos sozinho" detalhe="Ao abrir, o Vortexial procura jogos retrô soltos (Download, Roms, Games, pastas com nome de console), descompacta (ZIP, 7z e RAR) e guarda cada um na pasta do console." aoMudar={(v) => { setAuto(v); definirOrganizarAutomatico(v); }} />
         <div className="flex flex-wrap gap-3">
           <button data-foco className="botao primario" disabled={ocupado} onClick={organizarAgora}>{ocupado ? "Procurando…" : <><Icone nome="modo" className="mr-1.5 inline size-5 align-[-0.25em]" />Buscar e organizar agora</>}</button>
           <button data-foco className="botao" disabled={ocupado} onClick={desfazer}>↶ Desfazer a organização</button>
@@ -395,7 +395,7 @@ export function TelaJogos({ motor, avisar, aoMudarBiblioteca, plats = [], oculto
       {motor.pc && (
         <section className="grid gap-3">
           <h3 className="text-lg font-bold text-cyan-100/90">Jogos de PC</h3>
-          <p className="text-sm text-slate-300">O Vortex acha sozinho os jogos já instalados na Steam e na Epic Games e abre cada um pelo lançador oficial (sem pedir senha). Jogos de outros lugares (Softonic, Microsoft Store…) você adiciona escolhendo o arquivo ou o atalho.</p>
+          <p className="text-sm text-slate-300">O Vortexial acha sozinho os jogos já instalados na Steam e na Epic Games e abre cada um pelo lançador oficial (sem pedir senha). Jogos de outros lugares (Softonic, Microsoft Store…) você adiciona escolhendo o arquivo ou o atalho.</p>
           <div className="flex flex-wrap gap-2">
             <button data-foco className="botao primario" disabled={ocupado} onClick={async () => {
               setOcupado(true);
@@ -437,11 +437,11 @@ export function TelaAtualizacoes({ motor, avisar, atualizacao }: { motor: Motor;
       <div className="vidro grid gap-3 p-4">
         <div className="text-sm text-slate-300">{BUILD > 0 ? `Você está na versão 1.${BUILD}.` : "Versão de desenvolvimento."}{atualizacao.nova ? ` Tem a 1.${atualizacao.nova.numero} esperando.` : ""}</div>
         <div className="flex flex-wrap gap-3">
-          <button data-foco className="botao" disabled={atualizacao.conferindo || BUILD === 0} onClick={() => { atualizacao.conferir().then((v) => avisar(v ? `Versão nova: 1.${v.numero}` : "O Vortex já está na versão mais recente.")).catch((e) => avisar(String(e instanceof Error ? e.message : e))); }}>{atualizacao.conferindo ? "Verificando…" : "Verificar atualizações"}</button>
+          <button data-foco className="botao" disabled={atualizacao.conferindo || BUILD === 0} onClick={() => { atualizacao.conferir().then((v) => avisar(v ? `Versão nova: 1.${v.numero}` : "O Vortexial já está na versão mais recente.")).catch((e) => avisar(String(e instanceof Error ? e.message : e))); }}>{atualizacao.conferindo ? "Verificando…" : "Verificar atualizações"}</button>
           {atualizacao.nova && <button data-foco className="botao primario" disabled={atualizacao.instalando} onClick={() => { void atualizacao.atualizar(); }}>{atualizacao.fase === "baixando" ? `Baixando… ${atualizacao.total > 0 ? Math.min(100, Math.round((atualizacao.feitos / atualizacao.total) * 100)) + "%" : ""}` : atualizacao.fase === "pronta" ? "Instalar agora" : `Baixar a 1.${atualizacao.nova.numero}`}</button>}
         </div>
       </div>
-      <Interruptor ligado={autoAtualizar} rotulo="Atualizar sozinho" detalhe="Quando sai versão nova, o Vortex baixa (nunca com um jogo abrindo) e mostra a barra. Você escolhe a hora de instalar." aoMudar={(v) => { setAutoAtualizar(v); definirAtualizarSozinho(v); }} />
+      <Interruptor ligado={autoAtualizar} rotulo="Atualizar sozinho" detalhe="Quando sai versão nova, o Vortexial baixa (nunca com um jogo abrindo) e mostra a barra. Você escolhe a hora de instalar." aoMudar={(v) => { setAutoAtualizar(v); definirAtualizarSozinho(v); }} />
     </div>
   );
 }
@@ -514,7 +514,7 @@ function ControlePorConsole({ tema, m }: { tema: Tema; m: (p: Partial<Tema>) => 
   return (
     <div className="grid gap-2 rounded-xl border border-white/10 p-3">
       <h4 className="font-bold text-cyan-100/90">Controle de cada console</h4>
-      <p className="text-sm text-slate-400">O Vortex já sabe o que cada console usa e abre o jogo com o controle certo. Se preferir outro para um console, escolha aqui.</p>
+      <p className="text-sm text-slate-400">O Vortexial já sabe o que cada console usa e abre o jogo com o controle certo. Se preferir outro para um console, escolha aqui.</p>
       <select data-foco value={info.id} onChange={(e) => setConsole(e.target.value)} className="vidro bg-transparent px-3 py-3 text-sm outline-none" aria-label="Console">
         {CONSOLES_VIRTUAIS.map((c) => <option key={c.id} value={c.id} className="bg-slate-900">{c.nome}{tema.disposicoes[c.id] ? " ✎" : ""}</option>)}
       </select>
@@ -558,7 +558,7 @@ export function TelaAparencia({ tema, aoMudar, jogos = [], avisar, botoesVirtuai
         <p className="text-sm text-slate-400">Um toque muda cor, fundo, formato e tamanho das cartas. Depois dá para ajustar cada detalhe aqui embaixo.</p>
       </section>
       <section className="grid gap-3">
-        <h3 className="text-lg font-bold text-cyan-100/90">Cor do Vortex</h3>
+        <h3 className="text-lg font-bold text-cyan-100/90">Cor do Vortexial</h3>
         <div className="flex flex-wrap gap-4">
           {CORES.map((c) => (
             <button key={c.id} data-foco className="amostra" data-ativa={tema.cor === c.id} aria-label={c.nome} title={c.nome} onClick={() => m({ cor: c.id })} style={{ background: `linear-gradient(135deg, ${c.principal}, ${c.segunda})` }} />
@@ -578,7 +578,7 @@ export function TelaAparencia({ tema, aoMudar, jogos = [], avisar, botoesVirtuai
         </div>
         {tema.luz === "cor" && <button data-foco className="amostra" title="Escolher a cor da luz" aria-label="Escolher a cor da luz" onClick={() => setEscolhendoLuz(true)} style={{ background: tema.luzCor }} />}
         {escolhendoLuz && <SeletorDeCor inicial={tema.luzCor} aoCancelar={() => setEscolhendoLuz(false)} aoDefinir={(hex) => { m({ luz: "cor", luzCor: hex }); setEscolhendoLuz(false); }} />}
-        <p className="text-sm text-slate-400">A luz que corre em volta das letras do Vortex: a padrão, RGB (muda de cor), branca ou a cor que você escolher.</p>
+        <p className="text-sm text-slate-400">A luz que corre em volta das letras do Vortexial: a padrão, RGB (muda de cor), branca ou a cor que você escolher.</p>
       </section>
       <section className="grid gap-2">
         <h3 className="text-lg font-bold text-cyan-100/90">Brilho neon: {tema.brilho}%</h3>
@@ -596,7 +596,7 @@ export function TelaAparencia({ tema, aoMudar, jogos = [], avisar, botoesVirtuai
         <p className="text-sm text-slate-400">{FUNDOS.find(([id]) => id === tema.fundo)?.[2] ?? (tema.fundo === "foto" ? "Sua foto de fundo." : "A capa de jogo que você escolheu.")}</p>
         {escolhendoCapa && (capas.length ? (
           <div className="rolagem flex max-h-56 flex-wrap gap-2">{capas.map((u) => <button key={u} data-foco className="mini-escolha" data-ativa={tema.capaFundo === u} onClick={() => m({ fundo: "capa", capaFundo: u })}><img src={u} alt="" loading="lazy" /></button>)}</div>
-        ) : <p className="text-sm text-slate-400">As capas aparecem aqui depois que o Vortex as encontrar (abra a Biblioteca e volte).</p>)}
+        ) : <p className="text-sm text-slate-400">As capas aparecem aqui depois que o Vortexial as encontrar (abra a Biblioteca e volte).</p>)}
       </section>
       <section className="grid gap-2">
         <h3 className="text-lg font-bold text-cyan-100/90">Formato dos painéis</h3>
@@ -614,7 +614,7 @@ export function TelaAparencia({ tema, aoMudar, jogos = [], avisar, botoesVirtuai
       {botoesVirtuais && <BotoesVirtuais tema={tema} m={m} />}
       <section className="grid gap-3">
         <Interruptor ligado={tema.animacoes} rotulo="Animações" detalhe="Brilhos pulsando, fundo em movimento e transições. Desligue para poupar bateria." aoMudar={(v) => m({ animacoes: v })} />
-        <Interruptor ligado={tema.abertura} rotulo="Abertura no vórtex" detalhe="A animação de entrada, como se você fosse puxado para dentro de um vórtex, toda vez que abre o Vortex." aoMudar={(v) => m({ abertura: v })} />
+        <Interruptor ligado={tema.abertura} rotulo="Abertura no vórtex" detalhe="A animação de entrada, como se você fosse puxado para dentro de um vórtex, toda vez que abre o Vortexial." aoMudar={(v) => m({ abertura: v })} />
         <div className="flex flex-wrap gap-3">
           <button data-foco className="botao" onClick={() => window.dispatchEvent(new CustomEvent("vortex:abertura"))}>▶ Ver a abertura</button>
           <button data-foco className="botao" onClick={() => aoMudar({ ...TEMA_PADRAO })}>↺ Voltar ao vermelho padrão</button>
@@ -646,7 +646,7 @@ export function TelaConquistas({ jogos }: { jogos: Jogo[] }) {
           </li>
         ))}
       </ul>
-      <p className="text-sm text-slate-400">As conquistas são calculadas com o que o Vortex já sabe da sua biblioteca. Nada é enviado para a internet.</p>
+      <p className="text-sm text-slate-400">As conquistas são calculadas com o que o Vortexial já sabe da sua biblioteca. Nada é enviado para a internet.</p>
     </div>
   );
 }
@@ -668,7 +668,7 @@ export function Ajustes({ motor, aoAbrirArquivos, aoMudarBiblioteca, avisar, atu
     { id: "jogos", icone: "jogos", nome: "Jogos", titulo: "Jogos e busca", detalhe: "Buscar jogos no aparelho, pastas, organização por console e faxina de repetidos." },
     { id: "aparencia", icone: "aparencia", nome: "Visual", titulo: "Personalização", detalhe: "Cor, brilho neon, fundo (foto, capa ou modelos), formato, botões do jogo e abertura." },
     { id: "conquistas", icone: "conquistas", nome: "Conquistas", titulo: "Conquistas", detalhe: "Marcos do seu jeito de jogar. Se você tem perfil no Voxix, as conquistas feitas aparecem lá." },
-    { id: "permissoes", icone: "permissoes", nome: "Permissões", titulo: "Permissões", detalhe: "O que o Vortex precisa liberar no aparelho e por quê." },
+    { id: "permissoes", icone: "permissoes", nome: "Permissões", titulo: "Permissões", detalhe: "O que o Vortexial precisa liberar no aparelho e por quê." },
     { id: "modo", icone: "modo", nome: "Modo Jogo", titulo: "Modo Jogo", detalhe: "Desempenho máximo enquanto você joga." },
     ...(motor.gameBar ? [{ id: "gamebar" as const, icone: "controles", nome: "Game Bar", titulo: "Game Bar", detalhe: "Barra com FPS, CPU, GPU e temperatura por cima do jogo, e modos Turbo, Normal e Econômico." }] : []),
     { id: "emuladores", icone: "emuladores", nome: "Emuladores", titulo: "Emuladores", detalhe: "Motores de emulação encontrados." },
@@ -693,8 +693,8 @@ export function Ajustes({ motor, aoAbrirArquivos, aoMudarBiblioteca, avisar, atu
         {atual.id === "jogos" && aoAbrirArquivos && (
           <section className="space-y-2 rounded-2xl bg-white/5 p-5">
             <h3 className="text-lg font-bold">Ver os arquivos</h3>
-            <p className="text-sm text-slate-300">Abre a pasta dos jogos no Vindex, o gerenciador de arquivos da Vetorial.</p>
-            <button data-foco className="botao" onClick={aoAbrirArquivos}>Abrir pasta no Vindex</button>
+            <p className="text-sm text-slate-300">Abre a pasta dos jogos no Vindexial, o gerenciador de arquivos da Vetorial.</p>
+            <button data-foco className="botao" onClick={aoAbrirArquivos}>Abrir pasta no Vindexial</button>
           </section>
         )}
         {atual.id === "aparencia" && <TelaAparencia tema={tema} aoMudar={aoMudarTema} jogos={jogos} avisar={avisar} botoesVirtuais={Boolean(motor.visualControles)} />}
@@ -714,8 +714,8 @@ export function Ajustes({ motor, aoAbrirArquivos, aoMudarBiblioteca, avisar, atu
               <button data-foco className="botao" onClick={() => window.dispatchEvent(new CustomEvent("vortex:feedback"))}>Reportar um erro</button>
             </div>
             <OpcaoAnalogico />
-            <p className="text-sm text-slate-400">Controle: direcional ou analógico move · A confirma · B volta · Y favorita · X atualiza a biblioteca · Start confere a versão do Vortex · LB/RB trocam de aba (a barra de baixo só responde a LB/RB). Teclado: setas ou WASD · Enter · Esc · F · Q/E.</p>
-            <p className="text-sm text-slate-500">Vortex · Vetorial Tech{BUILD > 0 ? ` · versão 1.${BUILD}` : ""}</p>
+            <p className="text-sm text-slate-400">Controle: direcional ou analógico move · A confirma · B volta · Y favorita · X atualiza a biblioteca · Start confere a versão do Vortexial · LB/RB trocam de aba (a barra de baixo só responde a LB/RB). Teclado: setas ou WASD · Enter · Esc · F · Q/E.</p>
+            <p className="text-sm text-slate-500">Vortexial · Vetorial Tech{BUILD > 0 ? ` · versão 1.${BUILD}` : ""}</p>
           </div>
         )}
       </div>
