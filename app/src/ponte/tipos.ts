@@ -47,7 +47,7 @@ export interface ContaVetorial {
   pedir<T>(metodo: "GET" | "POST" | "DELETE", caminho: string): Promise<T>;
   /** Jogos que têm save na conta (de qualquer aparelho). */
   nuvem(): Promise<SaveNaNuvem[]>;
-  /** Ponte de voz: pedidos que a Valenial AI fez para este aparelho (perguntar também avisa que o Vortexial está aberto). */
+  /** Ponte de voz: pedidos que a Valeny AI fez para este aparelho (perguntar também avisa que o Vortexial está aberto). */
   fila(): Promise<PedidoDaVenus[]>;
   responder(id: string, ok: boolean, resumo: string): Promise<void>;
 }

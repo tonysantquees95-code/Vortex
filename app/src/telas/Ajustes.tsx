@@ -37,7 +37,7 @@ export function ContaVetorial({ motor, avisar }: { motor: Motor; avisar: (t: str
   if (!estado.logado) {
     return (
       <div className="vidro grid gap-3 p-4">
-        <p className="text-sm text-slate-300">Entre com a sua conta Vetorial ID (a mesma da Valenial AI) para liberar o Vortexial e guardar os saves na nuvem. Até 3 aparelhos vinculados, 2 ao mesmo tempo.</p>
+        <p className="text-sm text-slate-300">Entre com a sua conta Vetorial ID (a mesma da Valeny AI) para liberar o Vortexial e guardar os saves na nuvem. Até 3 aparelhos vinculados, 2 ao mesmo tempo.</p>
         <input className="campo" type="email" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} />
         <input className="campo" type="password" placeholder="Senha" value={senha} onChange={(e) => setSenha(e.target.value)} />
         <div><button data-foco className="botao primario" disabled={ocupado || !email || !senha} onClick={() => tente(async () => { setEstado(await conta.entrar(email, senha)); setSenha(""); })}>{ocupado ? "Entrando…" : "Entrar"}</button></div>

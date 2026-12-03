@@ -221,7 +221,7 @@ export function App() {
   useEffect(() => { const t = () => setVendoTour(true); const n = () => setVerNovidades(true); window.addEventListener("vortex:tour", t); window.addEventListener("vortex:novidades", n); return () => { window.removeEventListener("vortex:tour", t); window.removeEventListener("vortex:novidades", n); }; }, []);
   useEffect(() => { const f = () => setLendoTermos(true); window.addEventListener("vortex:termos", f); return () => window.removeEventListener("vortex:termos", f); }, []);
 
-  // ponte de voz: a Valenial AI pede ("abra o jogo X", "otimize o Vortexial") e este aparelho executa
+  // ponte de voz: a Valeny AI pede ("abra o jogo X", "otimize o Vortexial") e este aparelho executa
   const jogosRef = useRef<Jogo[]>([]);
   const jogarRef = useRef<(j: Jogo) => Promise<void>>(async () => {});
   const recarregarRef = useRef<() => void>(() => {});

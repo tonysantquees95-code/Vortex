@@ -160,9 +160,9 @@ pub fn estado(rede: &dyn Rede, dados: &Path) -> Value {
     }
 }
 
-// ------------------------------------------------------------------ ponte de voz (Valenial AI ↔ Vortexial)
+// ------------------------------------------------------------------ ponte de voz (Valeny AI ↔ Vortexial)
 
-/// Pedidos novos da Valenial AI para este aparelho: {"pedidos":[{id, comando, argumento}]}. Perguntar também avisa que o Vortexial está aberto.
+/// Pedidos novos da Valeny AI para este aparelho: {"pedidos":[{id, comando, argumento}]}. Perguntar também avisa que o Vortexial está aberto.
 pub fn fila(rede: &dyn Rede, token: &str, plataforma: &str) -> Result<Value, String> {
     let r = rede.pedir("GET", &format!("/vortex/fila?plataforma={plataforma}"), Some(token), None, None)?;
     if r.status != 200 {
