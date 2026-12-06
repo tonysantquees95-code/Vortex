@@ -30,6 +30,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-06 | Teste `nomes.test.mjs`: barra nome antigo em texto visível (roda com os outros testes e na publicação) | `app/teste/nomes.test.mjs`, `nomes.permitidos.json` |
 | 2026-12-06 | Textos visíveis: Valeny AI vira Mayvis AI e o Vindexial vira Vlop Clean | `app/src/**`, `android/src/` |
 | 2026-12-06 | Renomeado: Vortexial passa a se chamar RoyalHub (só o nome visível; o logo com LEDs ganhou as letras ROYALHUB em `LogoVortex.tsx`, que também aparece na abertura). Ficaram como estavam: identificador `tech.vetorial.vortex`, nomes de classes e arquivos, pasta de jogos `Vortex/Jogos`, instaladores (`Vortex.apk`, `VortexSetup.exe`) e `productName` do Windows, para não quebrar atualização. A pasta das fotos de tela passou a ser `Pictures/RoyalHub` | `app/src/telas/LogoVortex.tsx`, `capacitor.config.json`, `tauri.conf.json`, `app/src/**` |
 | 2026-12-02 | Nome visível passou de Vortex para Vortexial; pastas, pacotes, repositórios e instaladores não mudaram | textos do app, novidades |
