@@ -1,10 +1,10 @@
-"""Remenda o LibretroDroid 0.14.0 para o Vortex (usado no CI antes de compilar a biblioteca).
+"""Remenda o LibretroDroid 0.14.0 para o RoyalHub (usado no CI antes de compilar a biblioteca).
 
 1) O buffer onde o núcleo desenha deixa de ser apagado e recriado quando o tamanho da imagem muda: o Dolphin guarda o
    endereço do buffer e, se ele some, continua desenhando num buffer que não existe mais (tela preta com som normal).
    Agora o mesmo buffer é redimensionado por dentro e o endereço não muda.
 2) Mensagens "VORTEX ..." no log (tamanho das imagens, endereço do buffer, cor do pixel do meio) para o diagnóstico do jogo.
-3) Só as ABIs usadas pelo Vortex, para compilar mais rápido.
+3) Só as ABIs usadas pelo RoyalHub, para compilar mais rápido.
 """
 import sys, pathlib
 
@@ -24,7 +24,7 @@ def trocar(arquivo, antes, depois):
 trocar("renderers/es3/es3utils.h", "    static void deleteFramebuffer(std::unique_ptr<Framebuffer> data);",
 """    static void deleteFramebuffer(std::unique_ptr<Framebuffer> data);
 
-    // Vortex: muda o tamanho sem trocar o número do buffer (o núcleo pode ter guardado esse número)
+    // RoyalHub: muda o tamanho sem trocar o número do buffer (o núcleo pode ter guardado esse número)
     static void resizeFramebuffer(
         Framebuffer &fb,
         unsigned int width,
@@ -155,7 +155,7 @@ trocar("environment.cpp", "    bottomLeftOrigin = hw_render_callback->bottom_lef
          (int) useDepth, (int) useStencil, (int) bottomLeftOrigin);
 """)
 
-# 3) contador de quadros reais do núcleo (o FPS do jogo por dentro), lido pelo Vortex via LibretroDroid.vortexQuadros()
+# 3) contador de quadros reais do núcleo (o FPS do jogo por dentro), lido pelo RoyalHub via LibretroDroid.vortexQuadros()
 trocar("libretrodroid.cpp", "#include <jni.h>\n", "#include <jni.h>\n#include <atomic>\n")
 trocar("libretrodroid.cpp", "namespace libretrodroid {\n", "namespace libretrodroid {\n\nstd::atomic<unsigned long long> vortexTotalQuadros(0);\n")
 trocar("libretrodroidjni.cpp", 'extern "C" {\n\nJNIEXPORT jint JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_availableDisks(',
@@ -174,13 +174,13 @@ JNIEXPORT jlong JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_vortexQua
 JNIEXPORT jint JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_availableDisks(''')
 trocar(raiz / "libretrodroid/src/main/java/com/swordfish/libretrodroid/LibretroDroid.java", "    public static native void pause();\n", "    public static native void pause();\n    public static native long vortexQuadros();\n")
 
-# 3) só as ABIs do Vortex
+# 3) só as ABIs do RoyalHub
 # 4) o Dolphin deixa o estado do OpenGL "sujo" (vertex array e buffers ligados, recorte, mistura, máscara de cor...).
 #    O LibretroDroid desenha a tela com vértices em memória comum, o que só vale com o estado limpo: sem isso a
 #    imagem do jogo existe no buffer, mas nada aparece na tela. Limpa o estado antes de cada desenho.
 trocar("video.cpp", "#include <GLES2/gl2.h>\n", "#include <GLES2/gl2.h>\n#include <GLES3/gl3.h>\n")
 trocar("video.cpp", "    glDisable(GL_DEPTH_TEST);\n\n    glBindFramebuffer(GL_FRAMEBUFFER, 0);\n    glClearColor(0.0F, 0.0F, 0.0F, 1.0F);",
-"""    // Vortex: estado limpo antes de desenhar a tela
+"""    // RoyalHub: estado limpo antes de desenhar a tela
     glBindVertexArray(0);
     glBindBuffer(GL_ARRAY_BUFFER, 0);
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);

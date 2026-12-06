@@ -12,7 +12,7 @@ import java.net.URL;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
-/** Núcleos de emulação embutidos: o Vortexial baixa o núcleo do console (repositório oficial da Libretro) só na primeira vez e guarda na pasta do app. */
+/** Núcleos de emulação embutidos: o RoyalHub baixa o núcleo do console (repositório oficial da Libretro) só na primeira vez e guarda na pasta do app. */
 public final class NucleosAndroid {
     private NucleosAndroid() {}
 
@@ -34,7 +34,7 @@ public final class NucleosAndroid {
         File so = arquivo(c, nucleo);
         if (so.isFile() && so.length() > 0) return false;
         String abi = abi();
-        if (abi == null) throw new Exception("Este aparelho não é compatível com o motor de emulação do Vortexial.");
+        if (abi == null) throw new Exception("Este aparelho não é compatível com o motor de emulação do RoyalHub.");
         so.getParentFile().mkdirs();
         File tmp = new File(so.getPath() + ".baixando");
         HttpURLConnection h = (HttpURLConnection) new URL(url(nucleo, abi)).openConnection();

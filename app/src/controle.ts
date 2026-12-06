@@ -126,7 +126,7 @@ export function apagarPerfil(id: string) {
   gravar();
 }
 
-/** Enquanto a configuração de botões escuta o controle, a navegação do Vortexial fica quieta (senão o A clicaria e o B voltaria). */
+/** Enquanto a configuração de botões escuta o controle, a navegação do RoyalHub fica quieta (senão o A clicaria e o B voltaria). */
 let escutando = false;
 export const definirEscutando = (v: boolean) => { escutando = v; };
 export const estaEscutando = () => escutando;

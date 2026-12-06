@@ -184,7 +184,7 @@ public class MotorTeste {
         JSONArray ps = (JSONArray) run.apply("pastas", new JSONObject());
         boolean tem = false;
         for (int i = 0; i < ps.length(); i++) if (ps.getString(i).equals(vortex.getPath())) tem = true;
-        confere(tem, "pasta do Vortexial entrou na biblioteca");
+        confere(tem, "pasta do RoyalHub entrou na biblioteca");
         JSONObject d = (JSONObject) run.apply("organizar_desfazer", new JSONObject());
         confere(d.getInt("devolvidos") == 3 && new File(solto, "psx/Crash.bin").exists() && new File(solto, "Sonic (USA).md").exists(), "desfazer devolve os arquivos soltos (" + d.getInt("devolvidos") + ")");
         // loja: baixa (servidor falso), confere a assinatura, organiza e marca como instalado

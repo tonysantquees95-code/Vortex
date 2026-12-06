@@ -30,7 +30,7 @@ fn pasta_de_dados(biblioteca: &Path) -> PathBuf {
     biblioteca.parent().map(Path::to_path_buf).unwrap_or_default()
 }
 
-/// Chamado quando um jogo/emulador aberto pelo Vortexial fecha (o app do Windows usa para trazer o Vortexial de volta à frente com o foco).
+/// Chamado quando um jogo/emulador aberto pelo RoyalHub fecha (o app do Windows usa para trazer o RoyalHub de volta à frente com o foco).
 static AO_FECHAR_JOGO: OnceLock<Box<dyn Fn() + Send + Sync>> = OnceLock::new();
 pub fn definir_ao_fechar_jogo(f: impl Fn() + Send + Sync + 'static) {
     let _ = AO_FECHAR_JOGO.set(Box::new(f));
@@ -157,7 +157,7 @@ fn loja_instalar_com(args: &Value, baixar: loja::Baixar) -> Result<Value, String
     if let Ok(t) = serde_json::to_string_pretty(&m) {
         let _ = std::fs::write(arquivo_da_loja(&arquivo), t);
     }
-    // a pasta do Vortexial entra na biblioteca e o jogo já aparece
+    // a pasta do RoyalHub entra na biblioteca e o jogo já aparece
     executar("adicionar_pasta", &json!({ "biblioteca": arquivo, "pasta": pasta_vortex, "agora": args.get("agora") }))?;
     executar("escanear", &json!({ "biblioteca": arquivo, "agora": args.get("agora") }))?;
     let cat = loja_catalogo_json(&arquivo);
@@ -173,7 +173,7 @@ fn preparar_jogo_com(args: &Value, baixar: nucleos::Baixar, baixar_emulador: nuc
     let j = b.jogos.get(id).ok_or("Esse jogo não está mais na biblioteca.")?;
     let pl = crate::plataformas::por_id(&j.plataforma).ok_or("Console desconhecido.")?;
     let dados = pasta_de_dados(&arquivo);
-    // emulador próprio que o Vortexial sabe baixar (PS2, PS3, PSP…): se não está instalado, baixa; se não der, cai no RetroArch quando houver núcleo
+    // emulador próprio que o RoyalHub sabe baixar (PS2, PS3, PSP…): se não está instalado, baixa; se não der, cai no RetroArch quando houver núcleo
     if let Some(f) = crate::instalador::fonte_para(pl.id) {
         let amb = Ambiente::atual();
         let ca = arquivo_de_configuracao(&arquivo);
@@ -315,7 +315,7 @@ pub fn conta_e_saves(comando: &str, args: &Value, rede: &dyn nuvem::Rede) -> Res
             }
             Ok(v)
         }
-        // ponte de voz: o Vortexial aberto pergunta o que a Valeny AI pediu e responde
+        // ponte de voz: o RoyalHub aberto pergunta o que a Valeny AI pediu e responde
         "ponte_fila" => {
             let c = nuvem::conta_salva(&dados).ok_or("Sem conta.")?;
             Ok(nuvem::fila(rede, &c.token, "windows")?)
@@ -473,7 +473,7 @@ pub fn executar(comando: &str, args: &Value) -> Result<Value, String> {
         "autoconfig_gravar" => {
             let amb = Ambiente::atual();
             let cfg = Configuracao::carregar(&arquivo_de_configuracao(&arquivo));
-            let exe = emuladores::achar_retroarch(&amb, &cfg).ok_or("Não achei o RetroArch. Abra um jogo pelo Vortexial uma vez e tente de novo.")?;
+            let exe = emuladores::achar_retroarch(&amb, &cfg).ok_or("Não achei o RetroArch. Abra um jogo pelo RoyalHub uma vez e tente de novo.")?;
             let pasta = exe.parent().ok_or("Pasta do RetroArch inválida.")?;
             let mapa = args.get("mapa").cloned().unwrap_or(Value::Null);
             let criados = crate::autoconfig::gravar(pasta, &texto(args, "nome")?, &texto(args, "vid").unwrap_or_default(), &texto(args, "pid").unwrap_or_default(), &mapa)?;
@@ -547,7 +547,7 @@ pub fn executar(comando: &str, args: &Value) -> Result<Value, String> {
         }
         "modo_jogo_pendente" => para(modo_jogo::pendente(&pasta_de_dados(&arquivo))),
         "modo_jogo_recuperar" => {
-            // chamado quando o Vortexial abre: se ele fechou no meio de um jogo, devolve o computador ao normal
+            // chamado quando o RoyalHub abre: se ele fechou no meio de um jogo, devolve o computador ao normal
             Ok(json!({ "desfeito": modo_jogo::desativar(&SistemaReal::novo(), &pasta_de_dados(&arquivo)) }))
         }
         "escanear_sistema" => {
@@ -565,7 +565,7 @@ pub fn executar(comando: &str, args: &Value) -> Result<Value, String> {
             para(organizador::candidatos(&amb.casa, amb.so == emuladores::So::Windows))
         }
         "organizar" => {
-            // procura jogos soltos, guarda cada um na pasta do console dentro da pasta do Vortexial e põe essa pasta na biblioteca
+            // procura jogos soltos, guarda cada um na pasta do console dentro da pasta do RoyalHub e põe essa pasta na biblioteca
             let amb = Ambiente::atual();
             let simulacao = args.get("simulacao").and_then(|x| x.as_bool()).unwrap_or(false);
             let pasta_vortex = args.get("pasta_vortex").and_then(|x| x.as_str()).filter(|s| !s.trim().is_empty()).map(PathBuf::from).unwrap_or_else(|| amb.casa.join("Documents").join("Vortex").join("Jogos"));
@@ -583,7 +583,7 @@ pub fn executar(comando: &str, args: &Value) -> Result<Value, String> {
                     let _ = std::fs::create_dir_all(pasta_de_dados(&arquivo));
                     let _ = std::fs::write(&arq_reg, t);
                 }
-                std::fs::create_dir_all(&pasta_vortex).map_err(|e| format!("Não consegui criar a pasta do Vortexial: {e}"))?;
+                std::fs::create_dir_all(&pasta_vortex).map_err(|e| format!("Não consegui criar a pasta do RoyalHub: {e}"))?;
                 b.adicionar_pasta(&pasta_vortex)?;
                 b.limpar_sessoes_velhas(t);
                 b.escanear(t, OpcoesEscaneamento::default());
@@ -706,7 +706,7 @@ mod testes {
         assert!(solto.join("Sonic (USA).md").exists() && executar("pastas", &a(true)).unwrap().as_array().unwrap().is_empty());
         executar("organizar", &a(false)).unwrap();
         assert!(!solto.join("Sonic (USA).md").exists());
-        assert_eq!(executar("pastas", &a(false)).unwrap().as_array().unwrap().len(), 1, "pasta do Vortexial entra sozinha");
+        assert_eq!(executar("pastas", &a(false)).unwrap().as_array().unwrap().len(), 1, "pasta do RoyalHub entra sozinha");
         assert_eq!(executar("listar", &a(false)).unwrap().as_array().unwrap().len(), 2, "jogos já aparecem na biblioteca");
         let d = executar("organizar_desfazer", &a(false)).unwrap();
         assert_eq!(d["devolvidos"], 2);
@@ -740,7 +740,7 @@ mod testes {
         assert_eq!(r["nucleo"], "snes9x_libretro");
         assert_eq!(r["baixou"], true);
         let cfg = Configuracao::carregar(&arquivo_de_configuracao(Path::new(&bib)));
-        assert!(cfg.retroarch.is_some(), "motor embutido vira o RetroArch do Vortexial");
+        assert!(cfg.retroarch.is_some(), "motor embutido vira o RetroArch do RoyalHub");
     }
 
     #[test]

@@ -30,7 +30,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.nio.file.Files;
 
-/** Tela do jogo: o próprio Vortexial roda o núcleo (LibretroDroid), com controle físico ou botões na tela. Guarda o save (SRAM) ao sair. */
+/** Tela do jogo: o próprio RoyalHub roda o núcleo (LibretroDroid), com controle físico ou botões na tela. Guarda o save (SRAM) ao sair. */
 public class JogoActivity extends AppCompatActivity {
     private GLRetroView retro;
     private File srm;
@@ -335,7 +335,7 @@ public class JogoActivity extends AppCompatActivity {
         }
     }
 
-    /** Foto da tela do jogo, guardada em Imagens › Vortexial (Android 10 ou mais novo) ou na pasta do app. */
+    /** Foto da tela do jogo, guardada em Imagens › RoyalHub (Android 10 ou mais novo) ou na pasta do app. */
     private boolean tirarFoto() {
         try {
             if (android.os.Build.VERSION.SDK_INT < 26) return false;
@@ -346,7 +346,7 @@ public class JogoActivity extends AppCompatActivity {
                 public void onPixelCopyFinished(int resultado) {
                     boolean ok = false;
                     if (resultado == android.view.PixelCopy.SUCCESS) ok = guardarFoto(bm);
-                    final String msg = ok ? "Foto guardada em Imagens › Vortexial." : "Não consegui guardar a foto.";
+                    final String msg = ok ? "Foto guardada em Imagens › RoyalHub." : "Não consegui guardar a foto.";
                     runOnUiThread(new Runnable() { public void run() { Toast.makeText(JogoActivity.this, msg, Toast.LENGTH_SHORT).show(); } });
                 }
             }, new android.os.Handler(android.os.Looper.getMainLooper()));
@@ -356,12 +356,12 @@ public class JogoActivity extends AppCompatActivity {
 
     private boolean guardarFoto(android.graphics.Bitmap bm) {
         try {
-            String nome = "Vortex-" + new java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.US).format(new java.util.Date()) + ".png";
+            String nome = "RoyalHub-" + new java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.US).format(new java.util.Date()) + ".png";
             if (android.os.Build.VERSION.SDK_INT >= 29) {
                 android.content.ContentValues cv = new android.content.ContentValues();
                 cv.put(android.provider.MediaStore.Images.Media.DISPLAY_NAME, nome);
                 cv.put(android.provider.MediaStore.Images.Media.MIME_TYPE, "image/png");
-                cv.put(android.provider.MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Vortex");
+                cv.put(android.provider.MediaStore.Images.Media.RELATIVE_PATH, "Pictures/RoyalHub");
                 android.net.Uri uri = getContentResolver().insert(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv);
                 if (uri == null) return false;
                 try (java.io.OutputStream o = getContentResolver().openOutputStream(uri)) { return bm.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, o); }

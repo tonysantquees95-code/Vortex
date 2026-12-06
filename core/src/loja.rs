@@ -1,4 +1,4 @@
-//! Loja do Vortexial: catálogo de jogos que podem ser baixados legalmente (homebrew e jogos gratuitos liberados pelos autores).
+//! Loja do RoyalHub: catálogo de jogos que podem ser baixados legalmente (homebrew e jogos gratuitos liberados pelos autores).
 //! Baixa em segundo plano, confere a assinatura (SHA-256), descompacta e guarda na pasta do console.
 use crate::organizador::{self, Item};
 use crate::plataformas;

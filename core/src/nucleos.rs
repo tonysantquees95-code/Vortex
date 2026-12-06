@@ -1,5 +1,5 @@
-//! Motor embutido: o Vortexial baixa sozinho o RetroArch portátil e o núcleo do console (do repositório oficial da Libretro), só na primeira vez.
-//! A pessoa nunca instala emulador: tudo fica na pasta de dados do Vortexial.
+//! Motor embutido: o RoyalHub baixa sozinho o RetroArch portátil e o núcleo do console (do repositório oficial da Libretro), só na primeira vez.
+//! A pessoa nunca instala emulador: tudo fica na pasta de dados do RoyalHub.
 use crate::plataformas::Plataforma;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -55,14 +55,14 @@ fn extrair_zip(zipado: &Path, destino: &Path) -> Result<(), String> {
 
 /// Garante RetroArch + núcleo do console na pasta de dados. `baixar(url, arquivo)` faz o download (nos testes é falso).
 pub fn preparar(dados: &Path, pl: &Plataforma, baixar: Baixar) -> Result<Preparo, String> {
-    let nucleo = melhor_nucleo(pl).ok_or_else(|| format!("{} ainda não tem motor embutido no Vortexial.", pl.nome))?;
+    let nucleo = melhor_nucleo(pl).ok_or_else(|| format!("{} ainda não tem motor embutido no RoyalHub.", pl.nome))?;
     let motor = pasta_do_motor(dados);
     let tmp = dados.join("baixando");
     fs::create_dir_all(&tmp).map_err(|e| format!("Não consegui criar a pasta de dados: {e}"))?;
     let mut baixou = false;
     if !exe_do_motor(dados).is_file() {
         let arq = tmp.join("RetroArch.7z");
-        baixar(&url_do_retroarch(), &arq).map_err(|e| format!("Não consegui baixar o motor do Vortexial: {e}"))?;
+        baixar(&url_do_retroarch(), &arq).map_err(|e| format!("Não consegui baixar o motor do RoyalHub: {e}"))?;
         fs::create_dir_all(&motor).map_err(|e| e.to_string())?;
         sevenz_rust::decompress_file(&arq, &motor).map_err(|e| format!("Não consegui abrir o motor baixado: {e}"))?;
         let _ = fs::remove_file(&arq);

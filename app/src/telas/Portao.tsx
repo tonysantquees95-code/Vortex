@@ -6,7 +6,7 @@ import { LogoVortex } from "./LogoVortex";
 const SITE_DA_CONTA = "https://venus-servidor.tonysantquees95.workers.dev/conta.html";
 
 /**
- * O Vortexial é grátis, mas só abre com o Vetorial ID (decisão de 2026-11-26: a Vetorial Tech precisa saber quem baixa e usa
+ * O RoyalHub é grátis, mas só abre com o Vetorial ID (decisão de 2026-11-26: a Vetorial Tech precisa saber quem baixa e usa
  * os seus produtos). Sem plano e sem pagamento: estar com a conta aberta neste aparelho basta. Depois do primeiro login
  * a sessão fica guardada e o jogo abre mesmo sem internet. Quem já tinha o app instalado cai nesta tela na próxima abertura.
  */
@@ -38,8 +38,8 @@ export function Portao({ children }: { children: ReactNode }) {
       <div className="grid place-items-center overflow-y-auto p-4" style={{ pointerEvents: "auto" }}>
         <main className="vidro grid w-[min(440px,94vw)] gap-3 p-6 text-center">
           <span className="marca-vx"><LogoVortex /></span>
-          <h1 className="text-2xl font-semibold">Entre no Vortexial</h1>
-          <p className="text-sm text-slate-300">O Vortexial é grátis. Use o seu Vetorial ID, o mesmo da Valeny AI, ou crie a sua conta (leva um minuto). {estado.mensagem}</p>
+          <h1 className="text-2xl font-semibold">Entre no RoyalHub</h1>
+          <p className="text-sm text-slate-300">O RoyalHub é grátis. Use o seu Vetorial ID, o mesmo da Valeny AI, ou crie a sua conta (leva um minuto). {estado.mensagem}</p>
           <input className="campo" type="email" autoComplete="username" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} />
           <input className="campo" type="password" autoComplete="current-password" placeholder="Senha" value={senha} onChange={(e) => setSenha(e.target.value)} />
           <button data-foco className="botao primario" disabled={ocupado || !email || !senha} onClick={() => tente(async () => { setEstado(await conta.entrar(email, senha)); setSenha(""); })}>Entrar</button>

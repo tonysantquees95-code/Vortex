@@ -1,11 +1,11 @@
-//! Grava o perfil de botões do Vortexial como "autoconfig" do RetroArch: o RetroArch reconhece o controle sozinho (pelo código
+//! Grava o perfil de botões do RoyalHub como "autoconfig" do RetroArch: o RetroArch reconhece o controle sozinho (pelo código
 //! do fabricante e do aparelho) e usa os botões que a pessoa ensinou. A numeração de botões e eixos vem do navegador e
 //! costuma bater com a do RetroArch em controles genéricos; é um melhor esforço.
 use serde_json::Value;
 use std::fs;
 use std::path::{Path, PathBuf};
 
-/// (botão do Vortexial no padrão Xbox, nome do RetroPad). O RetroPad usa a posição: B embaixo, A à direita, Y à esquerda, X em cima.
+/// (botão do RoyalHub no padrão Xbox, nome do RetroPad). O RetroPad usa a posição: B embaixo, A à direita, Y à esquerda, X em cima.
 const BOTOES: [(&str, &str); 12] = [
     ("A", "b"), ("B", "a"), ("X", "y"), ("Y", "x"), ("LB", "l"), ("RB", "r"),
     ("LT", "l2"), ("RT", "r2"), ("Select", "select"), ("Start", "start"), ("L3", "l3"), ("R3", "r3"),
@@ -60,7 +60,7 @@ pub fn gerar(nome: &str, vid: &str, pid: &str, driver: &str, mapa: &Value) -> St
 fn nome_de_arquivo(nome: &str) -> String {
     let n: String = nome.chars().map(|c| if c.is_alphanumeric() || c == ' ' || c == '-' { c } else { '_' }).collect();
     let n = n.trim();
-    format!("Vortexial - {}.cfg", if n.is_empty() { "Controle" } else { n })
+    format!("RoyalHub - {}.cfg", if n.is_empty() { "Controle" } else { n })
 }
 
 /// Grava nas duas pastas de autoconfig do RetroArch (dinput e sdl2) e devolve os caminhos criados.
@@ -107,7 +107,7 @@ mod testes {
         let r = gravar(&d, "Pad/Estranho:1", "045e", "028e", &json!({"A": {"t":"b","i":0}})).unwrap();
         assert_eq!(r.len(), 2);
         assert!(r.iter().all(|p| p.is_file()));
-        assert!(r[0].to_string_lossy().contains("Vortexial - Pad_Estranho_1.cfg"));
+        assert!(r[0].to_string_lossy().contains("RoyalHub - Pad_Estranho_1.cfg"));
         let _ = fs::remove_dir_all(&d);
     }
 }

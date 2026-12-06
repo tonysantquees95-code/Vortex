@@ -1,5 +1,5 @@
-//! Conta Vetorial ID e saves na nuvem do Vortexial. A regra dos aparelhos (3 vinculados, 2 ao mesmo tempo) e a licença
-//! são do servidor; aqui o Vortexial entra, guarda o token e sincroniza os saves sem nunca apagar um save sem avisar.
+//! Conta Vetorial ID e saves na nuvem do RoyalHub. A regra dos aparelhos (3 vinculados, 2 ao mesmo tempo) e a licença
+//! são do servidor; aqui o RoyalHub entra, guarda o token e sincroniza os saves sem nunca apagar um save sem avisar.
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
@@ -160,9 +160,9 @@ pub fn estado(rede: &dyn Rede, dados: &Path) -> Value {
     }
 }
 
-// ------------------------------------------------------------------ ponte de voz (Valeny AI ↔ Vortexial)
+// ------------------------------------------------------------------ ponte de voz (Valeny AI ↔ RoyalHub)
 
-/// Pedidos novos da Valeny AI para este aparelho: {"pedidos":[{id, comando, argumento}]}. Perguntar também avisa que o Vortexial está aberto.
+/// Pedidos novos da Valeny AI para este aparelho: {"pedidos":[{id, comando, argumento}]}. Perguntar também avisa que o RoyalHub está aberto.
 pub fn fila(rede: &dyn Rede, token: &str, plataforma: &str) -> Result<Value, String> {
     let r = rede.pedir("GET", &format!("/vortex/fila?plataforma={plataforma}"), Some(token), None, None)?;
     if r.status != 200 {

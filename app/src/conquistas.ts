@@ -16,7 +16,7 @@ export interface Conquista {
 interface Regra { id: string; nome: string; descricao: string; meta: number; unidade: Conquista["unidade"]; medir: (r: Resumo) => number }
 
 export interface Resumo {
-  jogos: number;           // jogos na biblioteca (sem os de Android instalados, que o Vortexial não conta como ROM)
+  jogos: number;           // jogos na biblioteca (sem os de Android instalados, que o RoyalHub não conta como ROM)
   horas: number;           // horas jogadas, com fração
   sessoes: number;
   favoritos: number;
@@ -42,7 +42,7 @@ export function resumir(jogos: Jogo[]): Resumo {
 }
 
 const REGRAS: Regra[] = [
-  { id: "primeiro", nome: "Primeira partida", descricao: "Jogue qualquer jogo pelo Vortexial.", meta: 1, unidade: "sessoes", medir: (r) => r.sessoes },
+  { id: "primeiro", nome: "Primeira partida", descricao: "Jogue qualquer jogo pelo RoyalHub.", meta: 1, unidade: "sessoes", medir: (r) => r.sessoes },
   { id: "sessoes25", nome: "Voltando sempre", descricao: "Abra jogos 25 vezes.", meta: 25, unidade: "sessoes", medir: (r) => r.sessoes },
   { id: "sessoes100", nome: "Rotina de jogador", descricao: "Abra jogos 100 vezes.", meta: 100, unidade: "sessoes", medir: (r) => r.sessoes },
   { id: "horas5", nome: "Esquentando", descricao: "Some 5 horas jogadas.", meta: 5, unidade: "horas", medir: (r) => r.horas },

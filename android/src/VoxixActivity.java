@@ -20,9 +20,9 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 
 /**
- * O Voxix (chat) dentro do Vortexial: uma tela à parte, com cartão próprio na lista de apps recentes (taskAffinity no manifesto),
- * para o Vortexial continuar aberto e dar para usar os dois (trocando de tela ou em tela dividida). Carrega a página voxix.html
- * do mesmo pacote e mantém o app ENTRE as barras do Android, igual à tela do Vortexial.
+ * O Voxix (chat) dentro do RoyalHub: uma tela à parte, com cartão próprio na lista de apps recentes (taskAffinity no manifesto),
+ * para o RoyalHub continuar aberto e dar para usar os dois (trocando de tela ou em tela dividida). Carrega a página voxix.html
+ * do mesmo pacote e mantém o app ENTRE as barras do Android, igual à tela do RoyalHub.
  */
 public class VoxixActivity extends BridgeActivity {
     private static final int FUNDO = Color.parseColor("#05070D");
@@ -44,7 +44,7 @@ public class VoxixActivity extends BridgeActivity {
             servidor.put("appStartPath", "/voxix.html");
             this.config = new CapConfig(getAssets(), json);
         } catch (Exception e) {
-            // sem a configuração própria o Capacitor abriria o Vortexial aqui; melhor fechar do que mostrar a tela errada
+            // sem a configuração própria o Capacitor abriria o RoyalHub aqui; melhor fechar do que mostrar a tela errada
             finish();
             return;
         }

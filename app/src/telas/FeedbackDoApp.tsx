@@ -9,7 +9,7 @@ export function FeedbackDoApp({ aoFechar }: { aoFechar: () => void }) {
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-[#070a1c]">
       <div className="mx-auto flex w-full max-w-2xl items-center justify-between gap-3 px-5 py-3">
-        <span className="text-sm font-semibold tracking-wide text-slate-400">FEEDBACK · Vortexial</span>
+        <span className="text-sm font-semibold tracking-wide text-slate-400">FEEDBACK · RoyalHub</span>
         <button data-foco className="botao" onClick={aoFechar}>Fechar</button>
       </div>
       <iframe title="Feedback e relato de erro" src={endereco} className="mx-auto min-h-0 w-full max-w-2xl flex-1 border-0 bg-[#070a1c]" />

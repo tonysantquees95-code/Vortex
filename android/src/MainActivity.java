@@ -15,7 +15,7 @@ import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.getcapacitor.BridgeActivity;
 
-/** Registra o plugin do Vortexial e mantém o app ENTRE as barras do Android (status em cima, navegação embaixo). */
+/** Registra o plugin do RoyalHub e mantém o app ENTRE as barras do Android (status em cima, navegação embaixo). */
 public class MainActivity extends BridgeActivity {
     private static final int FUNDO = Color.parseColor("#05060D");
 

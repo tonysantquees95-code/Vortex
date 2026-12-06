@@ -102,7 +102,7 @@ export function App() {
     jaIniciou.current = true;
     motor.recuperarModoJogo().catch(() => {});
     recarregar();
-    // organização automática: acha jogos soltos, guarda por console na pasta do Vortexial e mostra tudo na biblioteca
+    // organização automática: acha jogos soltos, guarda por console na pasta do RoyalHub e mostra tudo na biblioteca
     if (organizarAutomatico()) {
       // sem a permissão de arquivos a busca não acharia nada (e abriria a tela do sistema toda vez): a configuração e os Ajustes pedem
       motor.permissoes().then((l) => (l.some((p) => p.id === "arquivos" && !p.concedida) ? null : (setOcupado("1"), motor.organizar()))).then(async (r) => {
@@ -139,7 +139,7 @@ export function App() {
     } catch (e) { if (manual) avisar(String(e instanceof Error ? e.message : e)); }
     finally { atualizando.current = false; setAtualizandoBib(false); setOcupado(""); }
   }, [motor, recarregar, avisar]);
-  // sozinho: ao abrir e sempre que o Vortexial volta para a frente (por exemplo, depois de apagar uma pasta no Vindexial)
+  // sozinho: ao abrir e sempre que o RoyalHub volta para a frente (por exemplo, depois de apagar uma pasta no Vindexial)
   useEffect(() => {
     let ultimo = 0;
     const ver = () => { if (document.visibilityState === "hidden" || Date.now() - ultimo < 15_000 || lancando) return; ultimo = Date.now(); void atualizarBiblioteca(false); };
@@ -165,12 +165,12 @@ export function App() {
       const d = Number((e as CustomEvent).detail);
       setAba((x) => ABAS[(ABAS.findIndex(([id]) => id === x) + d + ABAS.length) % ABAS.length][0]);
     };
-    // X do controle: procurar jogos de novo (onde o botão "Atualizar biblioteca" aparece). Start: ver se há versão nova do Vortexial e instalar.
+    // X do controle: procurar jogos de novo (onde o botão "Atualizar biblioteca" aparece). Start: ver se há versão nova do RoyalHub e instalar.
     const bib = () => { if (aberto || lancando) return; if ((aba === "inicio" || aba === "biblioteca" || aba === "loja") && !atualizandoBib) void atualizarBiblioteca(true); };
     const ver = () => {
       if (lancando) return;
       if (atualizacao.nova) { void atualizacao.atualizar(); return; }
-      atualizacao.conferir().then((v) => avisar(v ? `Versão nova: 1.${v.numero}. Aperte Start de novo para atualizar.` : "O Vortexial já está na versão mais recente.")).catch(() => avisar("Não consegui conferir agora. Veja a internet."));
+      atualizacao.conferir().then((v) => avisar(v ? `Versão nova: 1.${v.numero}. Aperte Start de novo para atualizar.` : "O RoyalHub já está na versão mais recente.")).catch(() => avisar("Não consegui conferir agora. Veja a internet."));
     };
     window.addEventListener("vortex:controle", c);
     window.addEventListener("vortex:aba", a);
@@ -221,7 +221,7 @@ export function App() {
   useEffect(() => { const t = () => setVendoTour(true); const n = () => setVerNovidades(true); window.addEventListener("vortex:tour", t); window.addEventListener("vortex:novidades", n); return () => { window.removeEventListener("vortex:tour", t); window.removeEventListener("vortex:novidades", n); }; }, []);
   useEffect(() => { const f = () => setLendoTermos(true); window.addEventListener("vortex:termos", f); return () => window.removeEventListener("vortex:termos", f); }, []);
 
-  // ponte de voz: a Valeny AI pede ("abra o jogo X", "otimize o Vortexial") e este aparelho executa
+  // ponte de voz: a Valeny AI pede ("abra o jogo X", "otimize o RoyalHub") e este aparelho executa
   const jogosRef = useRef<Jogo[]>([]);
   const jogarRef = useRef<(j: Jogo) => Promise<void>>(async () => {});
   const recarregarRef = useRef<() => void>(() => {});
@@ -250,7 +250,7 @@ export function App() {
       try {
         if (p.comando === "abrir_jogo") {
           const j = achar(p.argumento);
-          if (!j) { await conta.responder(p.id, false, `Não achei "${p.argumento}" na biblioteca do Vortexial.`); return; }
+          if (!j) { await conta.responder(p.id, false, `Não achei "${p.argumento}" na biblioteca do RoyalHub.`); return; }
           await conta.responder(p.id, true, `Abrindo ${j.titulo}.`);
           void jogarRef.current(j);
         } else if (p.comando === "otimizar") {
@@ -295,7 +295,7 @@ export function App() {
         avisar(`${j.titulo} aberto`);
         return;
       }
-      // primeira vez de cada console: o Vortexial baixa o motor sozinho (sem a pessoa instalar nada)
+      // primeira vez de cada console: o RoyalHub baixa o motor sozinho (sem a pessoa instalar nada)
       const dica = window.setTimeout(() => setEtapa("Preparando o motor deste console (só na primeira vez)…"), 1500);
       await motor.preparar(j.id).finally(() => window.clearTimeout(dica));
       // GameCube, Wii e PSP: na primeira vez, a IA escolhe os ajustes gráficos para este computador (some se não houver conta ou rede)
@@ -356,7 +356,7 @@ export function App() {
           {vazio && aba !== "ajustes" && aba !== "loja" && aba !== "controles" ? (
             <div className="entrar mx-auto mt-20 max-w-xl text-center">
               <div className="titulo-neon text-4xl font-black">Sua biblioteca está vazia</div>
-              <p className="mt-3 text-slate-300">{pasta ? "Não achei jogos nas pastas escolhidas. Confira as pastas ou procure de novo." : "Escolha a pasta onde ficam seus jogos e o Vortexial organiza tudo sozinho."}</p>
+              <p className="mt-3 text-slate-300">{pasta ? "Não achei jogos nas pastas escolhidas. Confira as pastas ou procure de novo." : "Escolha a pasta onde ficam seus jogos e o RoyalHub organiza tudo sozinho."}</p>
               <button data-foco className="botao primario mt-8" onClick={() => setAba("ajustes")}>Ir para os Ajustes</button>
             </div>
           ) : aba === "inicio" ? (
@@ -411,7 +411,7 @@ export function App() {
       {atualizacao.nova && !lancando && (
         <div className="entrar fixed right-6 top-6 z-[60] flex items-center gap-4 rounded-2xl border border-cyan-300/40 bg-[#0b1226ee] px-5 py-3 text-sm shadow-[0_0_30px_rgba(25,227,255,.3)]" role="status">
           <div className="flex flex-col gap-1.5">
-            <span>{atualizacao.fase === "nova" ? `Tem versão nova do Vortexial (1.${atualizacao.nova.numero}).` : atualizacao.fase === "baixando" ? `Baixando o Vortexial 1.${atualizacao.nova.numero}${atualizacao.total > 0 ? ` · ${Math.min(100, Math.round((atualizacao.feitos / atualizacao.total) * 100))}% (${tamanho(atualizacao.feitos)} de ${tamanho(atualizacao.total)})` : "…"}` : `O Vortexial 1.${atualizacao.nova.numero} está pronto para instalar.`}</span>
+            <span>{atualizacao.fase === "nova" ? `Tem versão nova do RoyalHub (1.${atualizacao.nova.numero}).` : atualizacao.fase === "baixando" ? `Baixando o RoyalHub 1.${atualizacao.nova.numero}${atualizacao.total > 0 ? ` · ${Math.min(100, Math.round((atualizacao.feitos / atualizacao.total) * 100))}% (${tamanho(atualizacao.feitos)} de ${tamanho(atualizacao.total)})` : "…"}` : `O RoyalHub 1.${atualizacao.nova.numero} está pronto para instalar.`}</span>
             {atualizacao.fase !== "nova" && (
               <div className="h-2 w-64 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={atualizacao.fase === "pronta" ? 100 : atualizacao.total > 0 ? Math.round((atualizacao.feitos / atualizacao.total) * 100) : undefined}>
                 <div className="h-full rounded-full bg-gradient-to-r from-violet-400 to-cyan-300 transition-all" style={{ width: `${atualizacao.fase === "pronta" ? 100 : atualizacao.total > 0 ? Math.min(100, (atualizacao.feitos / atualizacao.total) * 100) : 10}%` }} />

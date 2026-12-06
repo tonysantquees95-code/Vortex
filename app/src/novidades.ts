@@ -30,6 +30,7 @@ export const NOVIDADES: Novidade[] = [
   { id: 23, data: "2026-11-26", tipo: "novo", titulo: "Voxix agora é do Vortexial", texto: "O chat Voxix passou a viver dentro do Vortexial: abra pelo botão Voxix da barra, em outra janela ou tela, e continue jogando enquanto conversa. Seus amigos veem o jogo que você está jogando (você escolhe quem vê, ou fica invisível), o perfil mostra os 3 jogos mais jogados e as conquistas, e dá para trocar o @ uma vez a cada 30 dias. Suas conversas e sua conta do Voxix continuam como estavam." },
   { id: 24, data: "2026-11-29", tipo: "correcao", titulo: "Voxix abrindo dentro do Vortexial", texto: "Corrigimos o endereço usado para abrir o Voxix no Android e o jeito de abrir a janela dele no Windows, que podiam deixar uma tela de erro ou travada. Os textos também passam a dizer que o apelido pode ser trocado uma vez a cada 30 dias." },
   { id: 25, data: "2026-12-02", tipo: "melhoria", titulo: "O Vortex agora é Vortexial", texto: "Nome novo, mesmo app: sua conta e o que você já guardou continuam iguais." },
+  { id: 26, data: "2026-12-06", tipo: "melhoria", titulo: "Agora é RoyalHub", texto: "O app mudou de nome: agora é RoyalHub, na abertura, no topo com as luzes e em todas as telas. Mesmo app: sua conta, seus jogos e suas configurações continuam iguais." },
 ];
 
 export const ROTULO: Record<TipoNovidade, string> = { novo: "Novo", melhoria: "Melhorou", correcao: "Corrigido" };

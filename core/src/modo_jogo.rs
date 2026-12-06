@@ -1,9 +1,9 @@
-//! GameSpacePerformanceMode: quando um jogo abre, o Vortexial deixa o computador focado nele e, quando o jogo fecha, desfaz TUDO.
+//! GameSpacePerformanceMode: quando um jogo abre, o RoyalHub deixa o computador focado nele e, quando o jogo fecha, desfaz TUDO.
 //!  - prioridade alta para o emulador/jogo e preferência pela GPU dedicada;
 //!  - apps de segundo plano conhecidos (navegadores, chats, nuvens, launchers) ficam com prioridade baixa e devolvem RAM;
 //!  - atualizadores (Google/Edge/Adobe/Java) são pausados;
 //!  - notificações do sistema silenciadas; plano de energia de alto desempenho; tela e PC não dormem.
-//! Nada é fechado nem apagado. Cada mudança é anotada num arquivo (modo_jogo.json) para ser desfeita mesmo se o Vortexial fechar sem avisar.
+//! Nada é fechado nem apagado. Cada mudança é anotada num arquivo (modo_jogo.json) para ser desfeita mesmo se o RoyalHub fechar sem avisar.
 use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
 use std::fs;
@@ -95,7 +95,7 @@ pub struct Plano {
 }
 
 // ------------------------------------------------------------------ o que pode e o que nunca pode ser mexido
-/// Nunca mexer: sistema, segurança, áudio, drivers de vídeo, o próprio Vortexial e os emuladores.
+/// Nunca mexer: sistema, segurança, áudio, drivers de vídeo, o próprio RoyalHub e os emuladores.
 const PROTEGIDOS: &[&str] = &[
     "system", "idle", "registry", "smss", "csrss", "wininit", "services", "lsass", "svchost", "winlogon", "dwm", "explorer", "fontdrvhost", "audiodg", "taskhostw", "sihost", "ctfmon",
     "msmpeng", "nissrv", "securityhealthservice", "securityhealthsystray", "searchhost", "startmenuexperiencehost", "shellexperiencehost", "textinputhost", "runtimebroker", "conhost",
@@ -126,7 +126,7 @@ fn protegido(nome: &str, cfg: &Configuracao) -> bool {
 }
 
 /// Decide o que mexer. Função pura: recebe a lista de processos e devolve o plano, sem tocar em nada.
-/// `jogo` = processos do jogo/emulador e do Vortexial; os filhos e ancestrais deles ficam protegidos.
+/// `jogo` = processos do jogo/emulador e do RoyalHub; os filhos e ancestrais deles ficam protegidos.
 pub fn planejar(procs: &[Proc], jogo: &[u32], cfg: &Configuracao) -> Plano {
     let mut seguros: HashSet<u32> = jogo.iter().copied().collect();
     // descendentes do jogo (ex.: launcher do emulador)
@@ -815,7 +815,7 @@ mod testes {
         let desligado = Configuracao { ligado: false, ..Default::default() };
         assert_eq!(ativar(&sis, &desligado, 300, None, &[], t.path(), 1), Relatorio::default());
         assert!(sis.chamadas.borrow().is_empty() && pendente(t.path()).is_none());
-        // o Vortexial fechou no meio de um jogo: na vez seguinte, o que ficou é desfeito antes de começar
+        // o RoyalHub fechou no meio de um jogo: na vez seguinte, o que ficou é desfeito antes de começar
         ativar(&sis, &Configuracao::default(), 300, None, &[200], t.path(), 1);
         sis.chamadas.borrow_mut().clear();
         ativar(&sis, &Configuracao::default(), 300, None, &[200], t.path(), 2);

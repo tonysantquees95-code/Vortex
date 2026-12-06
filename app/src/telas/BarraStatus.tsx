@@ -25,7 +25,7 @@ export function useStatusDoAparelho() {
   return { bateria: bat, online };
 }
 
-/** Cantos do topo: à esquerda hora e bateria; à direita controle e internet. Tudo desenhado com os mesmos ícones (e a mesma espessura) do resto do Vortexial. */
+/** Cantos do topo: à esquerda hora e bateria; à direita controle e internet. Tudo desenhado com os mesmos ícones (e a mesma espessura) do resto do RoyalHub. */
 export function BarraStatus({ lado, hora, controle, demo }: { lado: "esquerda" | "direita"; hora: Date; controle: boolean; demo: boolean }) {
   const { bateria, online } = useStatusDoAparelho();
   if (lado === "esquerda") {

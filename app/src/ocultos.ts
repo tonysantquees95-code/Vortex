@@ -1,4 +1,4 @@
-// Consoles que a pessoa escondeu do Início ou tirou da biblioteca. Os arquivos nunca são mexidos: o Vortexial só deixa de mostrar.
+// Consoles que a pessoa escondeu do Início ou tirou da biblioteca. Os arquivos nunca são mexidos: o RoyalHub só deixa de mostrar.
 export interface Ocultos {
   esconder: string[]; fora: string[];
   /** jogos escondidos do Início (continuam na Biblioteca) e jogos tirados da biblioteca (ids) */

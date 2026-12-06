@@ -2,7 +2,7 @@
 name = "vortex-core"
 version = "1.0.0"
 edition = "2021"
-description = "Motor do Vortex: varredura e indexação de jogos, metadados, capas e histórico de tempo de jogo."
+description = "Motor do RoyalHub: varredura e indexação de jogos, metadados, capas e histórico de tempo de jogo."
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }

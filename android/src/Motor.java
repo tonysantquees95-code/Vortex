@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/** Motor do Vortexial no Android: mesma interface JSON do motor em Rust (biblioteca, escaneamento, favoritos, tempo de jogo). Sem nada do Android aqui, para testar no computador. */
+/** Motor do RoyalHub no Android: mesma interface JSON do motor em Rust (biblioteca, escaneamento, favoritos, tempo de jogo). Sem nada do Android aqui, para testar no computador. */
 public class Motor {
     public interface Relogio { long agora(); }
 

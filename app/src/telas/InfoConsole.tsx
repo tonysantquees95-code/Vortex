@@ -40,7 +40,7 @@ export function InfoConsole({ c, aoEsconder, aoTirar, aoFechar }: { c: Colecao; 
         {ultimo && <p className="text-sm text-slate-400">Último jogo: <span className="text-slate-200">{ultimo.titulo}</span></p>}
         {confirmar ? (
           <div className="grid gap-3 rounded-xl border border-rose-400/30 bg-rose-500/10 p-4 text-sm">
-            <p>{confirmar === "esconder" ? `Esconder ${c.nome} do Início? Os jogos continuam em “Todos os jogos”.` : `Tirar ${c.nome} da biblioteca? Os ${c.total} jogos somem do Vortexial, mesmo depois de procurar de novo. Seus arquivos não são apagados.`}</p>
+            <p>{confirmar === "esconder" ? `Esconder ${c.nome} do Início? Os jogos continuam em “Todos os jogos”.` : `Tirar ${c.nome} da biblioteca? Os ${c.total} jogos somem do RoyalHub, mesmo depois de procurar de novo. Seus arquivos não são apagados.`}</p>
             <p className="text-slate-400">Para trazer de volta: Ajustes › Jogos › Consoles escondidos.</p>
             <div className="flex flex-wrap gap-3"><button data-foco className="botao primario" onClick={confirmar === "esconder" ? aoEsconder : aoTirar}>Sim, {confirmar === "esconder" ? "esconder" : "tirar"}</button><button data-foco className="botao" onClick={() => setConfirmar(null)}>Cancelar</button></div>
           </div>

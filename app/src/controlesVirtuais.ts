@@ -8,7 +8,7 @@ export const ESCOLHAS: { id: Escolha; nome: string; dica: string }[] = [
   { id: "ambos", nome: "Direcional e analógico", dica: "Alavanca grande e cruz pequena para menus." },
 ];
 
-/** Consoles que rodam no motor do próprio Vortexial, com o que o automático usa em cada um. */
+/** Consoles que rodam no motor do próprio RoyalHub, com o que o automático usa em cada um. */
 export const CONSOLES_VIRTUAIS: { id: string; nome: string; auto: string }[] = [
   { id: "nes", nome: "Nintendo 8 bits (NES)", auto: "Direcional e 2 botões" },
   { id: "snes", nome: "Super Nintendo", auto: "Direcional, 4 botões e L/R" },

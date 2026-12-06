@@ -24,7 +24,7 @@ export function hexParaHsl(hex: string): [number, number, number] {
   return [Math.round(((h * 60) + 360) % 360), Math.round(s * 100), Math.round(l * 100)];
 }
 
-/** Escolha de cor no estilo do Vortexial (matiz, intensidade e luz), em vez da janela do sistema. */
+/** Escolha de cor no estilo do RoyalHub (matiz, intensidade e luz), em vez da janela do sistema. */
 export function SeletorDeCor({ inicial, aoDefinir, aoCancelar }: { inicial: string; aoDefinir: (hex: string) => void; aoCancelar: () => void }) {
   const [[h, s, l], setHsl] = useState<[number, number, number]>(() => { const [a, b, c] = hexParaHsl(inicial); return [a, limitar(b, 40, 100), limitar(c, 30, 70)]; });
   const hex = hslParaHex(h, s, l);

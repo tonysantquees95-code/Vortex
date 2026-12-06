@@ -1,5 +1,5 @@
 //! Instalador de emuladores próprios: para os consoles em que o emulador de verdade é melhor que o núcleo do RetroArch (PS2, PS3, PSP…),
-//! o Vortexial baixa sozinho a versão oficial mais nova do GitHub do projeto e guarda na pasta de dados dele. O arquivo certo é achado
+//! o RoyalHub baixa sozinho a versão oficial mais nova do GitHub do projeto e guarda na pasta de dados dele. O arquivo certo é achado
 //! na lista de arquivos da versão (por nome), conferido pelo SHA-256 que o GitHub informa e extraído sem sair da pasta do emulador.
 use serde_json::Value;
 use sha2::{Digest, Sha256};
@@ -116,7 +116,7 @@ pub fn achar_programa(pasta: &Path, exes: &[&str]) -> Option<PathBuf> {
 pub fn instalar(dados: &Path, f: &Fonte, exes: &[&str], api: &dyn Fn(&str) -> Result<Value, String>, baixar: &dyn Fn(&str, &Path) -> Result<(), String>) -> Result<PathBuf, String> {
     let versao = api(&format!("https://api.github.com/repos/{}/releases/latest", f.repo)).map_err(|e| format!("Não consegui consultar a versão mais nova: {e}"))?;
     let arquivos = arquivos_da_versao(&versao);
-    let a = escolher(f, &arquivos).ok_or_else(|| format!("Não achei o arquivo para Windows na versão mais nova de {}. Instale o emulador à mão e o Vortexial o encontra.", f.catalogo))?;
+    let a = escolher(f, &arquivos).ok_or_else(|| format!("Não achei o arquivo para Windows na versão mais nova de {}. Instale o emulador à mão e o RoyalHub o encontra.", f.catalogo))?;
     if !a.url.starts_with("https://github.com/") {
         return Err("Endereço de download não permitido.".into());
     }
@@ -170,7 +170,7 @@ pub struct LinhaCentral {
     pub id: String,
     pub nome: String,
     pub jogos: usize,
-    /// "pronto" (já dá para jogar), "baixa" (o Vortexial baixa na primeira vez) ou "instalar" (precisa de um emulador instalado pela pessoa)
+    /// "pronto" (já dá para jogar), "baixa" (o RoyalHub baixa na primeira vez) ou "instalar" (precisa de um emulador instalado pela pessoa)
     pub estado: String,
     pub emulador: String,
     pub aviso: Option<String>,

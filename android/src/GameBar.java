@@ -32,8 +32,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
-/** Game Bar: barra de status por cima do jogo (FPS da tela, CPU do Vortexial, GPU quando o aparelho deixa ler, RAM, temperatura, bateria) com troca de modo Turbo / Normal / Econômico.
- *  Posição: topo, base, esquerda, direita ou oculta (uma alça na borda que mostra a barra por alguns segundos). A configuração fica no aparelho e é editada nos Ajustes do Vortexial. */
+/** Game Bar: barra de status por cima do jogo (FPS da tela, CPU do RoyalHub, GPU quando o aparelho deixa ler, RAM, temperatura, bateria) com troca de modo Turbo / Normal / Econômico.
+ *  Posição: topo, base, esquerda, direita ou oculta (uma alça na borda que mostra a barra por alguns segundos). A configuração fica no aparelho e é editada nos Ajustes do RoyalHub. */
 public final class GameBar {
     static final String PREFS = "vortex_gamebar";
     static final List<String> POSICOES = Arrays.asList("topo", "base", "esquerda", "direita", "oculta");

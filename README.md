@@ -1,4 +1,4 @@
-# Vortex · Launcher de jogos e Game Space (Vetorial Tech)
+# RoyalHub · Launcher de jogos e Game Space (Vetorial Tech)
 
 Central de jogos retrô para **Android** e **Windows**. Encontra os jogos que a pessoa já tem, organiza por console, mostra capas, abre cada jogo com o emulador certo (já com o controle e a configuração certos) e guarda os saves na nuvem com o Vetorial ID.
 
@@ -19,7 +19,7 @@ Os APKs e instaladores saem do GitHub Actions: cada push na `main` testa tudo e 
 
 **Loja e Steam**
 - Loja com jogos homebrew gratuitos (catálogo curado, com conferência de integridade SHA-256 de cada arquivo).
-- Steam dentro do Vortex e lista de jogos do Android instalados no aparelho.
+- Steam dentro do RoyalHub e lista de jogos do Android instalados no aparelho.
 
 **Conta e nuvem**
 - Vetorial ID: login e licença com selo assinado (Ed25519), que o app confere inclusive sem internet.
@@ -50,15 +50,15 @@ Estado em 2026-11-17: 48 testes da interface, 111 do motor em Rust e 150 verific
 ## Limites conhecidos
 
 - Não foi feita ainda uma bateria de testes em aparelhos reais variados (cada celular e cada controle se comporta de um jeito); a cobertura automática não substitui isso.
-- Os núcleos de emulador do Android são baixados do servidor oficial do libretro (versão "latest", sem hash fixo). O Vortex confere o formato (ELF), o processador e o tamanho antes de usar, mas não há assinatura criptográfica; para isso seria preciso hospedar núcleos já conferidos nas releases do próprio repositório.
-- Jogos de console exigem que a pessoa tenha os próprios arquivos de jogo e, em alguns consoles, a BIOS; o Vortex não distribui jogos comerciais.
+- Os núcleos de emulador do Android são baixados do servidor oficial do libretro (versão "latest", sem hash fixo). O RoyalHub confere o formato (ELF), o processador e o tamanho antes de usar, mas não há assinatura criptográfica; para isso seria preciso hospedar núcleos já conferidos nas releases do próprio repositório.
+- Jogos de console exigem que a pessoa tenha os próprios arquivos de jogo e, em alguns consoles, a BIOS; o RoyalHub não distribui jogos comerciais.
 - Ainda não há versão para Mac, Linux nem iPhone.
 
 ## Próximos passos
 
 - Testar o caminho completo em aparelhos reais: instalar, achar jogo, abrir, salvar na nuvem.
 - Hospedar os núcleos nas releases do repositório com SHA-256 fixo.
-- Mais jogos no catálogo da loja e voz da Vênus dentro do Vortex.
+- Mais jogos no catálogo da loja e voz da Vênus dentro do RoyalHub.
 
 ## Regras para quem mexe no código
 

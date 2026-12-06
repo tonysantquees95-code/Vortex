@@ -1,4 +1,4 @@
-//! Biblioteca de jogos do Vortexial: varre as pastas escolhidas, identifica cada ROM, junta título, região, capa e descrição,
+//! Biblioteca de jogos do RoyalHub: varre as pastas escolhidas, identifica cada ROM, junta título, região, capa e descrição,
 //! guarda favoritos e o histórico de tempo de jogo, e salva tudo num arquivo JSON (gravação atômica).
 use crate::hash;
 use crate::midia::{self, Info};

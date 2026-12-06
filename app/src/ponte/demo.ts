@@ -73,7 +73,7 @@ export async function motorDemo(): Promise<Motor> {
     abrirUrl: async (url) => { window.open(url, "_blank", "noopener"); },
     abrirVoxix: async () => { window.open("voxix.html", "_blank"); },
     limpar: async (simulacao = false) => ({ duplicados: simulacao ? ["C:\\Jogos\\Contra (Japan).nes"] : [], corrompidos: [], falhas: [], simulacao }),
-    organizar: async (simulacao = false) => ({ organizados: [{ origem: "C:\\Downloads\\Contra.zip", destino: "C:\\Vortex\\Jogos\\Nintendo 8 bits\\Contra (USA).nes", plataforma: "nes", extraido: true }], falhas: [], simulacao, pasta_vortex: "C:\\Vortex\\Jogos" }),
+    organizar: async (simulacao = false) => ({ organizados: [{ origem: "C:\\Downloads\\Contra.zip", destino: "C:\\RoyalHub\\Jogos\\Nintendo 8 bits\\Contra (USA).nes", plataforma: "nes", extraido: true }], falhas: [], simulacao, pasta_vortex: "C:\\RoyalHub\\Jogos" }),
     desfazerOrganizacao: async () => ({ devolvidos: 0, falhas: [] }),
     recuperarModoJogo: async () => {},
   };

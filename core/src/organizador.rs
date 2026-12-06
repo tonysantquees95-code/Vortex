@@ -1,5 +1,5 @@
 //! Organizador automático: acha jogos retrô soltos no computador (Downloads, Documentos, pastas de ROMs…), identifica o console,
-//! descompacta o que for preciso e guarda tudo na pasta do Vortexial, uma pasta por console. Cada movimento fica num registro para desfazer.
+//! descompacta o que for preciso e guarda tudo na pasta do RoyalHub, uma pasta por console. Cada movimento fica num registro para desfazer.
 use crate::pacotes;
 use crate::plataformas::{self, Plataforma};
 use serde::{Deserialize, Serialize};
