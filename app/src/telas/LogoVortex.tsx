@@ -10,13 +10,6 @@ const LETRAS: { x: number; d: string[]; furos?: string[] }[] = [
   { x: 1175, d: ["M0 0 H64 V70 H156 V0 H220 V190 H156 V126 H64 V190 H0 Z"] },
   { x: 1421, d: ["M0 0 H64 V132 H156 V0 H220 V150 L180 190 H40 L0 150 Z"] },
   { x: 1667, d: ["M0 0 H150 L200 40 V80 L172 100 L205 120 V150 L165 190 H0 Z"], furos: ["M64 50 H128 L140 60 V72 L128 82 H64 Z", "M64 118 H138 L150 130 V142 L138 152 H64 Z"] },
-]; furos?: string[] }[] = [
-  { x: 0, d: ["M0 0 L64 0 L110 124 L156 0 L220 0 L142 190 L78 190 Z"] },
-  { x: 244, d: ["M40 0 H180 L220 40 V150 L180 190 H40 L0 150 V40 Z"], furos: ["M84 52 H136 L156 72 V118 L136 138 H84 L64 118 V72 Z"] },
-  { x: 488, d: ["M0 0 H150 L200 40 V85 L165 120 L215 190 H145 L105 128 H64 V190 H0 Z"], furos: ["M64 50 H128 L140 62 V76 L128 88 H64 Z"] },
-  { x: 727, d: ["M0 0 H230 V56 H146 V190 H84 V56 H0 Z"] },
-  { x: 981, d: ["M0 0 H200 V52 H64 V78 H180 V120 H64 V138 H200 V190 H0 Z"] },
-  { x: 1205, d: ["M0 0 L64 0 L210 190 L146 190 Z", "M146 0 L210 0 L64 190 L0 190 Z"] },
 ];
 
 export function LogoVortex({ className = "", brilho = true }: { className?: string; brilho?: boolean }) {

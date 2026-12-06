@@ -216,7 +216,7 @@ html[data-luz="branca"] .vx-logo .vx-corre { stroke: #fff; }
 html[data-luz="cor"] .vx-logo .vx-corre { stroke: var(--luz-cor); }
 /* a luz corre sempre (mesmo com "efeitos de animação" desligados no Windows): é um enfeite pequeno e foi escolhida pelo usuário */
 html[data-luz] .vx-logo.parado .vx-corre { animation: none; }
-.marca-vx { display: inline-block; width: clamp(150px, 24vw, 270px); }
+.marca-vx { display: inline-block; width: clamp(172px, 27vw, 330px); }
 /* na abertura o logo fica parado: filtro de desfoque + traços animados + clarão do WebGL juntos engasgavam no celular */
 .vx-logo.parado .vx-corre { animation: none; }
 
