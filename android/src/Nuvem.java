@@ -142,7 +142,7 @@ public final class Nuvem {
         }
     }
 
-    /** Ponte de voz: pedidos novos da Valeny AI (e aviso de que o RoyalHub está aberto). */
+    /** Ponte de voz: pedidos novos da Mayvis AI (e aviso de que o RoyalHub está aberto). */
     public static JSONObject fila(Rede rede, File dados) throws Exception {
         JSONObject c = lerConta(dados);
         if (c == null) throw new Exception("Sem conta.");

@@ -139,7 +139,7 @@ export function App() {
     } catch (e) { if (manual) avisar(String(e instanceof Error ? e.message : e)); }
     finally { atualizando.current = false; setAtualizandoBib(false); setOcupado(""); }
   }, [motor, recarregar, avisar]);
-  // sozinho: ao abrir e sempre que o RoyalHub volta para a frente (por exemplo, depois de apagar uma pasta no Vindexial)
+  // sozinho: ao abrir e sempre que o RoyalHub volta para a frente (por exemplo, depois de apagar uma pasta no Vlop Clean)
   useEffect(() => {
     let ultimo = 0;
     const ver = () => { if (document.visibilityState === "hidden" || Date.now() - ultimo < 15_000 || lancando) return; ultimo = Date.now(); void atualizarBiblioteca(false); };
@@ -152,7 +152,7 @@ export function App() {
       const ps = await motor.pastas();
       const pasta = ps.find((p) => /vortex/i.test(p)) ?? ps[0] ?? (motor.plataforma === "windows" ? "" : "/storage/emulated/0/Vortex/Jogos");
       if (!pasta) { avisar("Escolha uma pasta de jogos nos Ajustes primeiro."); return; }
-      if (!(await motor.abrirNoVindex?.(pasta))) avisar("Para ver a pasta, instale o Vindexial (gerenciador de arquivos da Vetorial).");
+      if (!(await motor.abrirNoVindex?.(pasta))) avisar("Para ver a pasta, instale o Vlop Clean (gerenciador de arquivos da Vetorial).");
     } catch (e) { avisar(String(e instanceof Error ? e.message : e)); }
   }, [motor, avisar]);
   useEffect(() => { const t = window.setInterval(() => setHora(new Date()), 20000); return () => window.clearInterval(t); }, []);
@@ -221,7 +221,7 @@ export function App() {
   useEffect(() => { const t = () => setVendoTour(true); const n = () => setVerNovidades(true); window.addEventListener("vortex:tour", t); window.addEventListener("vortex:novidades", n); return () => { window.removeEventListener("vortex:tour", t); window.removeEventListener("vortex:novidades", n); }; }, []);
   useEffect(() => { const f = () => setLendoTermos(true); window.addEventListener("vortex:termos", f); return () => window.removeEventListener("vortex:termos", f); }, []);
 
-  // ponte de voz: a Valeny AI pede ("abra o jogo X", "otimize o RoyalHub") e este aparelho executa
+  // ponte de voz: a Mayvis AI pede ("abra o jogo X", "otimize o RoyalHub") e este aparelho executa
   const jogosRef = useRef<Jogo[]>([]);
   const jogarRef = useRef<(j: Jogo) => Promise<void>>(async () => {});
   const recarregarRef = useRef<() => void>(() => {});

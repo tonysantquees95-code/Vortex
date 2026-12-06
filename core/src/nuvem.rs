@@ -160,9 +160,9 @@ pub fn estado(rede: &dyn Rede, dados: &Path) -> Value {
     }
 }
 
-// ------------------------------------------------------------------ ponte de voz (Valeny AI ↔ RoyalHub)
+// ------------------------------------------------------------------ ponte de voz (Mayvis AI ↔ RoyalHub)
 
-/// Pedidos novos da Valeny AI para este aparelho: {"pedidos":[{id, comando, argumento}]}. Perguntar também avisa que o RoyalHub está aberto.
+/// Pedidos novos da Mayvis AI para este aparelho: {"pedidos":[{id, comando, argumento}]}. Perguntar também avisa que o RoyalHub está aberto.
 pub fn fila(rede: &dyn Rede, token: &str, plataforma: &str) -> Result<Value, String> {
     let r = rede.pedir("GET", &format!("/vortex/fila?plataforma={plataforma}"), Some(token), None, None)?;
     if r.status != 200 {

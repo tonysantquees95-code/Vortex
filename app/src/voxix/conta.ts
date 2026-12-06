@@ -1,4 +1,4 @@
-// Login com o Vetorial ID (a mesma conta da Valeny AI, Vindexial e RoyalHub).
+// Login com o Vetorial ID (a mesma conta da Mayvis AI, Vlop Clean e RoyalHub).
 import { SERVIDOR, chamar, ErroApi } from "./api";
 
 export interface Sessao { token: string; email: string; nome: string }

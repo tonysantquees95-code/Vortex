@@ -47,7 +47,7 @@ export interface ContaVetorial {
   pedir<T>(metodo: "GET" | "POST" | "DELETE", caminho: string): Promise<T>;
   /** Jogos que têm save na conta (de qualquer aparelho). */
   nuvem(): Promise<SaveNaNuvem[]>;
-  /** Ponte de voz: pedidos que a Valeny AI fez para este aparelho (perguntar também avisa que o RoyalHub está aberto). */
+  /** Ponte de voz: pedidos que a Mayvis AI fez para este aparelho (perguntar também avisa que o RoyalHub está aberto). */
   fila(): Promise<PedidoDaVenus[]>;
   responder(id: string, ok: boolean, resumo: string): Promise<void>;
 }
@@ -107,7 +107,7 @@ export interface Motor {
   appsAndroid?(): Promise<AppAndroid[]>;
   /** Só no Android: abre um app/jogo instalado. */
   abrirApp?(pacote: string): Promise<void>;
-  /** Só no Android: abre o Vindexial direto numa pasta. false = o Vindexial não está instalado. */
+  /** Só no Android: abre o Vlop Clean direto numa pasta. false = o Vlop Clean não está instalado. */
   abrirNoVindex?(pasta: string): Promise<boolean>;
   /** só no Windows: grava o perfil de botões como autoconfig do RetroArch; devolve os arquivos criados */
   gravarPerfilNoRetroArch?(perfil: { nome: string; vid: string; pid: string; mapa: unknown }): Promise<string[]>;

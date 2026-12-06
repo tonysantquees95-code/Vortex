@@ -14,7 +14,7 @@ export function Configuracao({ motor, tema, aoMudarTema, avisar, aoMudarBibliote
     { id: "permissoes", titulo: "Permissões", texto: "Para funcionar direito o RoyalHub precisa de algumas liberações do aparelho. Toque em Liberar, ative na tela que abrir e volte." },
     { id: "jogos", titulo: "Buscar seus jogos", texto: "O RoyalHub procura as ROMs que você já tem e organiza por console. Se elas estiverem em outra pasta, adicione-a." },
     { id: "aparencia", titulo: "Deixe com a sua cara", texto: "Escolha a cor e o estilo. Dá para mudar depois em Ajustes › Personalização." },
-    ...(motor.conta ? [{ id: "conta", titulo: "Conta Vetorial ID", texto: "Obrigatória e grátis: o Vetorial ID também guarda os saves na nuvem e liga com a Valeny AI." }] : []),
+    ...(motor.conta ? [{ id: "conta", titulo: "Conta Vetorial ID", texto: "Obrigatória e grátis: o Vetorial ID também guarda os saves na nuvem e liga com a Mayvis AI." }] : []),
     { id: "pronto", titulo: "Tudo pronto", texto: "Seu RoyalHub está configurado. Boa jogatina!" },
   ];
   const [i, setI] = useState(0);

@@ -1,4 +1,4 @@
-// Atualização do Voxix: pergunta ao servidor da Valeny AI qual é a versão mais nova e compara com a instalada.
+// Atualização do Voxix: pergunta ao servidor da Mayvis AI qual é a versão mais nova e compara com a instalada.
 import { SERVIDOR } from "./api";
 import { plataforma } from "./conta";
 

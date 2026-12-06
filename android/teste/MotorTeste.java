@@ -277,7 +277,7 @@ public class MotorTeste {
         Nuvem.Rede ponte = (metodo, caminho, token, corpo, base) -> caminho.startsWith("/vortex/fila?plataforma=android")
                 ? new Nuvem.Resposta(200, "{\"pedidos\":[{\"id\":\"aaaaaaaaaaaaaaaaaaaaaaaa\",\"comando\":\"abrir_jogo\",\"argumento\":\"Zelda\"}]}".getBytes(), -1)
                 : new Nuvem.Resposta(200, "{}".getBytes(), -1);
-        confere(Nuvem.fila(ponte, dA).getJSONArray("pedidos").getJSONObject(0).getString("argumento").equals("Zelda"), "ponte: busca o pedido da Valeny AI");
+        confere(Nuvem.fila(ponte, dA).getJSONArray("pedidos").getJSONObject(0).getString("argumento").equals("Zelda"), "ponte: busca o pedido da Mayvis AI");
         Nuvem.responder(ponte, dA, "aaaaaaaaaaaaaaaaaaaaaaaa", true, "Abri Zelda.");
         boolean recusouId = false; try { Nuvem.responder(ponte, dA, "../x", true, ""); } catch (Exception e) { recusouId = true; }
         confere(recusouId, "ponte: id estranho é recusado");

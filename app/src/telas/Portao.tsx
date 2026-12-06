@@ -39,7 +39,7 @@ export function Portao({ children }: { children: ReactNode }) {
         <main className="vidro grid w-[min(440px,94vw)] gap-3 p-6 text-center">
           <span className="marca-vx"><LogoVortex /></span>
           <h1 className="text-2xl font-semibold">Entre no RoyalHub</h1>
-          <p className="text-sm text-slate-300">O RoyalHub é grátis. Use o seu Vetorial ID, o mesmo da Valeny AI, ou crie a sua conta (leva um minuto). {estado.mensagem}</p>
+          <p className="text-sm text-slate-300">O RoyalHub é grátis. Use o seu Vetorial ID, o mesmo da Mayvis AI, ou crie a sua conta (leva um minuto). {estado.mensagem}</p>
           <input className="campo" type="email" autoComplete="username" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} />
           <input className="campo" type="password" autoComplete="current-password" placeholder="Senha" value={senha} onChange={(e) => setSenha(e.target.value)} />
           <button data-foco className="botao primario" disabled={ocupado || !email || !senha} onClick={() => tente(async () => { setEstado(await conta.entrar(email, senha)); setSenha(""); })}>Entrar</button>

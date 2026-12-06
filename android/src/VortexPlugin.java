@@ -206,7 +206,7 @@ public class VortexPlugin extends Plugin {
         return new JSONObject().put("aberto", true);
     }
 
-    /** Abre o Vindexial (gerenciador de arquivos da Vetorial) direto numa pasta. Sem o Vindexial instalado, devolve vindex=false. */
+    /** Abre o Vlop Clean (gerenciador de arquivos da Vetorial) direto numa pasta. Sem o Vlop Clean instalado, devolve vindex=false. */
     private Object abrirPasta(JSONObject a) throws Exception {
         String pasta = a.optString("pasta", "");
         if (pasta.isEmpty()) throw new Exception("Qual pasta abrir?");
@@ -512,7 +512,7 @@ public class VortexPlugin extends Plugin {
         });
     }
 
-    // ---- Atualização em duas etapas (igual à Valeny AI): baixar com barra de andamento e instalar quando a pessoa tocar.
+    // ---- Atualização em duas etapas (igual à Mayvis AI): baixar com barra de andamento e instalar quando a pessoa tocar.
     private volatile String atuEstado = "parada";
     private volatile long atuFeitos = 0, atuTotal = 0;
     private volatile String atuErro = "";

@@ -37,7 +37,7 @@ export function ContaVetorial({ motor, avisar }: { motor: Motor; avisar: (t: str
   if (!estado.logado) {
     return (
       <div className="vidro grid gap-3 p-4">
-        <p className="text-sm text-slate-300">Entre com a sua conta Vetorial ID (a mesma da Valeny AI) para liberar o RoyalHub e guardar os saves na nuvem. Até 3 aparelhos vinculados, 2 ao mesmo tempo.</p>
+        <p className="text-sm text-slate-300">Entre com a sua conta Vetorial ID (a mesma da Mayvis AI) para liberar o RoyalHub e guardar os saves na nuvem. Até 3 aparelhos vinculados, 2 ao mesmo tempo.</p>
         <input className="campo" type="email" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} />
         <input className="campo" type="password" placeholder="Senha" value={senha} onChange={(e) => setSenha(e.target.value)} />
         <div><button data-foco className="botao primario" disabled={ocupado || !email || !senha} onClick={() => tente(async () => { setEstado(await conta.entrar(email, senha)); setSenha(""); })}>{ocupado ? "Entrando…" : "Entrar"}</button></div>
@@ -693,8 +693,8 @@ export function Ajustes({ motor, aoAbrirArquivos, aoMudarBiblioteca, avisar, atu
         {atual.id === "jogos" && aoAbrirArquivos && (
           <section className="space-y-2 rounded-2xl bg-white/5 p-5">
             <h3 className="text-lg font-bold">Ver os arquivos</h3>
-            <p className="text-sm text-slate-300">Abre a pasta dos jogos no Vindexial, o gerenciador de arquivos da Vetorial.</p>
-            <button data-foco className="botao" onClick={aoAbrirArquivos}>Abrir pasta no Vindexial</button>
+            <p className="text-sm text-slate-300">Abre a pasta dos jogos no Vlop Clean, o gerenciador de arquivos da Vetorial.</p>
+            <button data-foco className="botao" onClick={aoAbrirArquivos}>Abrir pasta no Vlop Clean</button>
           </section>
         )}
         {atual.id === "aparencia" && <TelaAparencia tema={tema} aoMudar={aoMudarTema} jogos={jogos} avisar={avisar} botoesVirtuais={Boolean(motor.visualControles)} />}

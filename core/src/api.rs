@@ -315,7 +315,7 @@ pub fn conta_e_saves(comando: &str, args: &Value, rede: &dyn nuvem::Rede) -> Res
             }
             Ok(v)
         }
-        // ponte de voz: o RoyalHub aberto pergunta o que a Valeny AI pediu e responde
+        // ponte de voz: o RoyalHub aberto pergunta o que a Mayvis AI pediu e responde
         "ponte_fila" => {
             let c = nuvem::conta_salva(&dados).ok_or("Sem conta.")?;
             Ok(nuvem::fila(rede, &c.token, "windows")?)
