@@ -565,7 +565,7 @@ mod testes {
         assert!(leve.contains("rewind_enable = \"true\""));
         assert!(leve.contains("fastforward_ratio"));
         assert!(leve.contains("savestate_thumbnail_enable = \"true\""));
-        assert!(leve.contains("screenshot_directory = \"C:/Vortex/capturas\""));
+        assert!(leve.contains("screenshot_directory = \"C:/RoyalHub/capturas\""));
         let pesado = extras_retroarch(por_id("ps2").unwrap(), &c, None);
         assert!(!pesado.contains("rewind_enable"));
         assert!(!pesado.contains("screenshot_directory"));
