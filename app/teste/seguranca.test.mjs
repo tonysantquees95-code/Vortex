@@ -28,7 +28,7 @@ function arquivos() {
 const ARQ = arquivos();
 const lerTexto = (f) => { try { const b = readFileSync(join(raiz, f)); return b.length > 2_000_000 || b.includes(0) ? "" : b.toString("utf8"); } catch { return ""; } };
 const permitidos = existsSync(join(aqui, "seguranca.permitidos.json")) ? JSON.parse(readFileSync(join(aqui, "seguranca.permitidos.json"), "utf8")) : [];
-const liberado = (regra, f, linha) => permitidos.some((p) => p.regra === regra && f.endsWith(p.arquivo) && linha.includes(p.trecho) && String(p.motivo || "").length > 8);
+const liberado = (regra, f, linha) => permitidos.some((p) => p.regra === regra && f.endsWith(p.arquivo) && String(p.trecho || "").trim().length >= 4 && linha.includes(p.trecho) && String(p.motivo || "").length > 8);
 const EH_TESTE = /(^|\/)(teste|teste-visual|test|tests|__tests__)\//i;
 const EH_CODIGO = /\.(m?[jt]sx?|kt|java|rs)$/;
 
@@ -92,7 +92,9 @@ test("Android: manifesto sem debug, sem tráfego aberto e sem componente exposto
   }
   for (const f of gradle) {
     const x = lerTexto(f);
-    assert.ok(!/debuggable\s*(=|\s)\s*true/.test(x) || EH_TESTE.test(f), `${f}: build de release com debuggable`);
+    assert.ok(!/debuggable\s*(=|\s)\s*true/i.test(x) || EH_TESTE.test(f), `${f}: build de release com debuggable`);
+    // APK de produção nunca sai de assembleDebug: ele nasce depurável mesmo sem debuggable escrito (auditoria 2026-12-11)
+    assert.ok(!/(gradlew?|gradle)\b[^\n]*\bassembleDebug\b/.test(x) || EH_TESTE.test(f), `${f}: assembleDebug publica APK depurável; use assembleRelease`);
     assert.ok(!/android:usesCleartextTraffic[^\n]*true|usesCleartextTraffic["']?\s*[:=]\s*["']?true/.test(x), `${f}: workflow liga tráfego http`);
     assert.ok(!/QUERY_ALL_PACKAGES/.test(x) || liberado("permissao", f, "QUERY_ALL_PACKAGES"), `${f}: QUERY_ALL_PACKAGES (ver todos os apps instalados) precisa de justificativa em seguranca.permitidos.json`);
   }

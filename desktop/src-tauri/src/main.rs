@@ -29,17 +29,37 @@ async fn motor(app: tauri::AppHandle, comando: String, args: Value) -> Result<Va
         .map_err(|e| e.to_string())?
 }
 
-/// Atualização do próprio RoyalHub no Windows: baixa o instalador (só do GitHub), confere o SHA-256, instala em silêncio e reabre.
+/// Endereço de atualização permitido: só a publicação deste app no GitHub (nunca outro repositório),
+/// aceitando o nome antigo e o novo do repositório e do instalador durante a transição da renomeação.
+fn url_de_atualizacao_permitida(url: &str) -> bool {
+    if url.chars().any(|c| c.is_whitespace() || c == '"' || c == '\'' || c == '`' || c == '$') {
+        return false;
+    }
+    let Some(resto) = url.strip_prefix("https://github.com/tonysantquees95-code/") else { return false };
+    let Some((repo, resto)) = resto.split_once('/') else { return false };
+    if repo != "royalhub" && repo != "Vortex" {
+        return false;
+    }
+    let Some(resto) = resto.strip_prefix("releases/download/") else { return false };
+    let Some((tag, arquivo)) = resto.split_once('/') else { return false };
+    !tag.is_empty() && (arquivo == "VortexSetup.exe" || arquivo == "RoyalHubSetup.exe")
+}
+
+/// SHA-256 é obrigatório: sem ele não há atualização automática.
+fn sha256_valido(sha256: &str) -> bool {
+    sha256.len() == 64 && sha256.chars().all(|c| c.is_ascii_hexdigit())
+}
+
+/// Atualização do próprio RoyalHub no Windows: baixa o instalador (só da publicação oficial), confere o SHA-256, instala em silêncio e reabre.
 #[tauri::command]
 fn instalar_atualizacao(url: String, sha256: String) -> Result<(), String> {
     if !cfg!(windows) {
         return Err("A atualização automática é só para Windows.".into());
     }
-    let host_ok = url.strip_prefix("https://").and_then(|r| r.split('/').next()).map(|h| h == "github.com" || h.ends_with(".github.com") || h.ends_with(".githubusercontent.com")).unwrap_or(false);
-    if !host_ok || url.chars().any(|c| c.is_whitespace() || c == '"' || c == '\'' || c == '`' || c == '$') {
+    if !url_de_atualizacao_permitida(&url) {
         return Err("Endereço de atualização não permitido.".into());
     }
-    if !sha256.is_empty() && !(sha256.len() == 64 && sha256.chars().all(|c| c.is_ascii_hexdigit())) {
+    if !sha256_valido(&sha256) {
         return Err("Assinatura da atualização inválida.".into());
     }
     let destino = std::env::temp_dir().join("VortexSetup-atualizacao.exe");
@@ -48,7 +68,7 @@ fn instalar_atualizacao(url: String, sha256: String) -> Result<(), String> {
     let roteiro = "$ErrorActionPreference='Stop'; \
         [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; \
         Invoke-WebRequest -Uri $env:V_URL -OutFile $env:V_SAIDA -UseBasicParsing; \
-        if ($env:V_SHA -ne '' -and (Get-FileHash -Algorithm SHA256 $env:V_SAIDA).Hash -ne $env:V_SHA) { Remove-Item $env:V_SAIDA -Force; exit 3 }; \
+        if ((Get-FileHash -Algorithm SHA256 $env:V_SAIDA).Hash -ne $env:V_SHA) { Remove-Item $env:V_SAIDA -Force; exit 3 }; \
         Start-Process -FilePath $env:V_SAIDA -ArgumentList '/S' -Wait; \
         Remove-Item $env:V_SAIDA -Force -ErrorAction SilentlyContinue; \
         Start-Process -FilePath $env:V_APP";
@@ -72,10 +92,11 @@ fn instalar_atualizacao(url: String, sha256: String) -> Result<(), String> {
 struct Baixando {
     filho: std::process::Child,
     saida: std::path::PathBuf,
+    sha256: String,
     total: u64,
 }
 static BAIXANDO: std::sync::Mutex<Option<Baixando>> = std::sync::Mutex::new(None);
-static BAIXADA: std::sync::Mutex<Option<std::path::PathBuf>> = std::sync::Mutex::new(None);
+static BAIXADA: std::sync::Mutex<Option<(std::path::PathBuf, String)>> = std::sync::Mutex::new(None);
 
 #[derive(serde::Serialize)]
 struct ProgressoAtualizacao {
@@ -84,11 +105,6 @@ struct ProgressoAtualizacao {
     feitos: u64,
     total: u64,
     erro: String,
-}
-
-fn url_de_atualizacao_permitida(url: &str) -> bool {
-    let host_ok = url.strip_prefix("https://").and_then(|r| r.split('/').next()).map(|h| h == "github.com" || h.ends_with(".github.com") || h.ends_with(".githubusercontent.com")).unwrap_or(false);
-    host_ok && !url.chars().any(|c| c.is_whitespace() || c == '"' || c == '\'' || c == '`' || c == '$')
 }
 
 /// Começa a baixar o instalador (só do GitHub) numa tarefa separada. O andamento sai de `progresso_atualizacao`.
@@ -100,7 +116,7 @@ fn baixar_atualizacao(url: String, sha256: String, tamanho: u64) -> Result<(), S
     if !url_de_atualizacao_permitida(&url) {
         return Err("Endereço de atualização não permitido.".into());
     }
-    if !sha256.is_empty() && !(sha256.len() == 64 && sha256.chars().all(|c| c.is_ascii_hexdigit())) {
+    if !sha256_valido(&sha256) {
         return Err("Assinatura da atualização inválida.".into());
     }
     let mut g = BAIXANDO.lock().map_err(|_| "Estado da atualização indisponível.".to_string())?;
@@ -112,7 +128,7 @@ fn baixar_atualizacao(url: String, sha256: String, tamanho: u64) -> Result<(), S
     let roteiro = "$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; \
         [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; \
         Invoke-WebRequest -Uri $env:V_URL -OutFile $env:V_SAIDA -UseBasicParsing; \
-        if ($env:V_SHA -ne '' -and (Get-FileHash -Algorithm SHA256 $env:V_SAIDA).Hash -ne $env:V_SHA) { Remove-Item $env:V_SAIDA -Force; exit 3 }";
+        if ((Get-FileHash -Algorithm SHA256 $env:V_SAIDA).Hash -ne $env:V_SHA) { Remove-Item $env:V_SAIDA -Force; exit 3 }";
     let filho = Command::new("powershell")
         .args(["-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-ExecutionPolicy", "Bypass", "-Command", roteiro])
         .env("V_URL", &url)
@@ -120,7 +136,7 @@ fn baixar_atualizacao(url: String, sha256: String, tamanho: u64) -> Result<(), S
         .env("V_SHA", sha256.to_uppercase())
         .spawn()
         .map_err(|e| format!("Não consegui começar o download: {e}"))?;
-    *g = Some(Baixando { filho, saida, total: tamanho });
+    *g = Some(Baixando { filho, saida, sha256: sha256.to_lowercase(), total: tamanho });
     if let Ok(mut b) = BAIXADA.lock() {
         *b = None;
     }
@@ -140,7 +156,7 @@ fn progresso_atualizacao() -> ProgressoAtualizacao {
         Ok(Some(st)) if st.success() && b.saida.is_file() => {
             let total = feitos;
             if let Ok(mut baixada) = BAIXADA.lock() {
-                *baixada = Some(b.saida.clone());
+                *baixada = Some((b.saida.clone(), b.sha256.clone()));
             }
             *g = None;
             ProgressoAtualizacao { estado: "pronta".into(), feitos: total, total, erro: String::new() }
@@ -157,12 +173,17 @@ fn progresso_atualizacao() -> ProgressoAtualizacao {
     }
 }
 
-/// Instala o que já foi baixado: instalador em silêncio e o RoyalHub abre de novo sozinho.
+/// Instala o que já foi baixado: reconfere o SHA-256 (o arquivo fica numa pasta temporária),
+/// instala em silêncio e o RoyalHub abre de novo sozinho.
 #[tauri::command]
 fn instalar_atualizacao_baixada() -> Result<(), String> {
-    let arquivo = BAIXADA.lock().map_err(|_| "Estado da atualização indisponível.".to_string())?.clone().ok_or("Ainda não há atualização baixada.")?;
+    let (arquivo, sha256) = BAIXADA.lock().map_err(|_| "Estado da atualização indisponível.".to_string())?.clone().ok_or("Ainda não há atualização baixada.")?;
     if !arquivo.is_file() {
         return Err("O arquivo baixado sumiu. Baixe de novo.".into());
+    }
+    if !sha256_valido(&sha256) || vortex_core::loja::sha256_arquivo(&arquivo)? != sha256 {
+        let _ = std::fs::remove_file(&arquivo);
+        return Err("O arquivo baixado não confere com o publicado. Nada foi instalado.".into());
     }
     let atual = std::env::current_exe().map_err(|e| e.to_string())?;
     let roteiro = "$ErrorActionPreference='Stop'; \
@@ -231,6 +252,21 @@ fn main() {
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn atualizacao_so_da_publicacao_oficial_com_sha() {
+        assert!(url_de_atualizacao_permitida("https://github.com/tonysantquees95-code/royalhub/releases/download/1.9/VortexSetup.exe"));
+        assert!(url_de_atualizacao_permitida("https://github.com/tonysantquees95-code/Vortex/releases/download/1.9/VortexSetup.exe"));
+        assert!(url_de_atualizacao_permitida("https://github.com/tonysantquees95-code/royalhub/releases/download/1.9/RoyalHubSetup.exe"));
+        assert!(!url_de_atualizacao_permitida("https://github.com/outro/royalhub/releases/download/1.9/VortexSetup.exe"));
+        assert!(!url_de_atualizacao_permitida("https://github.com/tonysantquees95-code/outro/releases/download/1.9/VortexSetup.exe"));
+        assert!(!url_de_atualizacao_permitida("https://github.com/tonysantquees95-code/royalhub/releases/download/1.9/Outro.exe"));
+        assert!(!url_de_atualizacao_permitida("https://objects.githubusercontent.com/x/VortexSetup.exe"));
+        assert!(!url_de_atualizacao_permitida("http://github.com/tonysantquees95-code/royalhub/releases/download/1.9/VortexSetup.exe"));
+        assert!(sha256_valido(&"a".repeat(64)));
+        assert!(!sha256_valido(""));
+        assert!(!sha256_valido("zz"));
+    }
 
     #[test]
     fn biblioteca_vai_junto_dos_argumentos() {
