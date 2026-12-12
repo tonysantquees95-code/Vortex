@@ -454,14 +454,34 @@ public class VortexPlugin extends Plugin {
         }
     }
 
+    // Atualização só da publicação oficial deste app (repo e arquivo, nomes antigo e novo na transição
+    // da renomeação) e sempre com SHA-256. Auditoria 2026-12-11.
+    private static boolean enderecoDeAtualizacaoPermitido(String url) {
+        return url != null && url.matches("(?i)https://github\\.com/tonysantquees95-code/(royalhub|Vortex)/releases/download/[^/]+/(RoyalHub|Vortex)\\.apk");
+    }
+
+    private static boolean shaValido(String sha) {
+        return sha != null && sha.matches("(?i)[0-9a-f]{64}");
+    }
+
+    private static String sha256DoArquivo(File arquivo) throws Exception {
+        java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+        java.io.InputStream in = new java.io.FileInputStream(arquivo);
+        try {
+            byte[] b = new byte[64 * 1024];
+            int n;
+            while ((n = in.read(b)) > 0) md.update(b, 0, n);
+        } finally { in.close(); }
+        StringBuilder hex = new StringBuilder();
+        for (byte x : md.digest()) hex.append(String.format("%02x", x));
+        return hex.toString();
+    }
+
     @PluginMethod
     public void instalarAtualizacao(final PluginCall call) {
         final String url = call.getString("url", "");
         final String sha = call.getString("sha256", "");
-        final boolean https = url.startsWith("https://");
-        String host = "";
-        try { host = new java.net.URL(url).getHost().toLowerCase(java.util.Locale.ROOT); } catch (Exception e) { /* url inválida */ }
-        if (!https || !(host.equals("github.com") || host.endsWith(".githubusercontent.com") || host.endsWith(".github.com"))) {
+        if (!enderecoDeAtualizacaoPermitido(url) || !shaValido(sha)) {
             call.reject("Endereço de atualização não permitido.");
             return;
         }
@@ -489,7 +509,7 @@ public class VortexPlugin extends Plugin {
                     } finally { out.close(); in.close(); c.disconnect(); }
                     StringBuilder hex = new StringBuilder();
                     for (byte x : md.digest()) hex.append(String.format("%02x", x));
-                    if (!sha.isEmpty() && !sha.equalsIgnoreCase(hex.toString())) { apk.delete(); throw new Exception("O arquivo baixado não confere com o publicado. Nada foi instalado."); }
+                    if (!sha.equalsIgnoreCase(hex.toString())) { apk.delete(); throw new Exception("O arquivo baixado não confere com o publicado. Nada foi instalado."); }
 
                     // abre a tela de instalação do próprio Android (mais confiável que a sessão do instalador, que às vezes não mostra a confirmação)
                     final android.net.Uri uri = androidx.core.content.FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", apk);
@@ -517,15 +537,14 @@ public class VortexPlugin extends Plugin {
     private volatile long atuFeitos = 0, atuTotal = 0;
     private volatile String atuErro = "";
     private File atuArquivo = null;
+    private String atuSha = "";
 
     @PluginMethod
     public void baixarAtualizacao(final PluginCall call) {
         final String url = call.getString("url", "");
         final String sha = call.getString("sha256", "");
         final long tamanho = call.getLong("tamanho", 0L);
-        String host = "";
-        try { host = new java.net.URL(url).getHost().toLowerCase(java.util.Locale.ROOT); } catch (Exception e) { /* url inválida */ }
-        if (!url.startsWith("https://") || !(host.equals("github.com") || host.endsWith(".githubusercontent.com") || host.endsWith(".github.com"))) {
+        if (!enderecoDeAtualizacaoPermitido(url) || !shaValido(sha)) {
             call.reject("Endereço de atualização não permitido.");
             return;
         }
@@ -535,7 +554,7 @@ public class VortexPlugin extends Plugin {
             return;
         }
         if ("baixando".equals(atuEstado)) { call.resolve(); return; }
-        atuEstado = "baixando"; atuFeitos = 0; atuTotal = tamanho; atuErro = ""; atuArquivo = null;
+        atuEstado = "baixando"; atuFeitos = 0; atuTotal = tamanho; atuErro = ""; atuArquivo = null; atuSha = sha;
         call.resolve();
         getBridge().execute(new Runnable() {
             @Override
@@ -557,7 +576,7 @@ public class VortexPlugin extends Plugin {
                     } finally { out.close(); in.close(); c.disconnect(); }
                     StringBuilder hex = new StringBuilder();
                     for (byte x : md.digest()) hex.append(String.format("%02x", x));
-                    if (!sha.isEmpty() && !sha.equalsIgnoreCase(hex.toString())) { apk.delete(); throw new Exception("O arquivo baixado não confere com o publicado. Nada foi instalado."); }
+                    if (!sha.equalsIgnoreCase(hex.toString())) { apk.delete(); throw new Exception("O arquivo baixado não confere com o publicado. Nada foi instalado."); }
                     atuArquivo = apk;
                     atuEstado = "pronta";
                 } catch (Exception e) {
@@ -583,6 +602,12 @@ public class VortexPlugin extends Plugin {
         final File apk = atuArquivo;
         if (apk == null || !apk.isFile()) { call.reject("Ainda não há atualização baixada."); return; }
         try {
+            // reconfere o arquivo na hora de instalar: ele ficou guardado no cache desde o download
+            if (!shaValido(atuSha) || !atuSha.equalsIgnoreCase(sha256DoArquivo(apk))) {
+                apk.delete();
+                call.reject("O arquivo baixado não confere com o publicado. Nada foi instalado.");
+                return;
+            }
             final android.net.Uri uri = androidx.core.content.FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", apk);
             final Intent it = new Intent(Intent.ACTION_VIEW);
             it.setDataAndType(uri, "application/vnd.android.package-archive");

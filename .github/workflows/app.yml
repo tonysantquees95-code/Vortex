@@ -182,18 +182,24 @@ jobs:
           grep -c "ControleService" android/app/src/main/AndroidManifest.xml
           npx capacitor-assets generate --android --iconBackgroundColor '#05060D' --iconBackgroundColorDark '#05060D' --splashBackgroundColor '#05060D' --splashBackgroundColorDark '#05060D'
           npx cap sync android
+      # assembleRelease (nunca assembleDebug): o APK publicado não pode ser depurável, senão outro app
+      # com acesso ao aparelho lê os dados guardados (conta, cofre) com run-as. Auditoria 2026-12-11.
       - name: Compilar o APK
         working-directory: app/android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
-      # A chave de assinatura fica guardada (cifrada) no servidor da Vênus: cada versão instala por cima da anterior.
+          ./gradlew assembleRelease --no-daemon
+      # A chave de assinatura fica guardada (cifrada) no servidor da Vênus: cada versão instala por cima da anterior
+      # (mesma chave permanente e mesmo identificador; só o tipo de compilação muda, de debug para release).
       - name: Assinar o APK
-        run: bash .github/assinar-apk.sh app/android/app/build/outputs/apk/debug/app-debug.apk
+        run: |
+          APK=$(ls app/android/app/build/outputs/apk/release/*.apk | head -n 1)
+          cp "$APK" Vortex.apk
+          bash .github/assinar-apk.sh Vortex.apk
       - uses: actions/upload-artifact@v4
         with:
           name: vortex-android
-          path: app/android/app/build/outputs/apk/debug/app-debug.apk
+          path: Vortex.apk
           if-no-files-found: error
 
   publicar:
@@ -217,6 +223,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp pacote/app-debug.apk pacote/Vortex.apk
           cp "$(ls pacote/*.exe | head -n 1)" pacote/VortexSetup.exe
           gh release create "1.${{ github.run_number }}" pacote/Vortex.apk pacote/VortexSetup.exe --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Vortex 1.${{ github.run_number }}" --notes "Vortex.apk (Android) e VortexSetup.exe (Windows)."

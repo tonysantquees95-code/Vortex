@@ -31,6 +31,7 @@ export const NOVIDADES: Novidade[] = [
   { id: 24, data: "2026-11-29", tipo: "correcao", titulo: "Voxix abrindo dentro do Vortexial", texto: "Corrigimos o endereço usado para abrir o Voxix no Android e o jeito de abrir a janela dele no Windows, que podiam deixar uma tela de erro ou travada. Os textos também passam a dizer que o apelido pode ser trocado uma vez a cada 30 dias." },
   { id: 25, data: "2026-12-02", tipo: "melhoria", titulo: "O Vortex agora é Vortexial", texto: "Nome novo, mesmo app: sua conta e o que você já guardou continuam iguais." },
   { id: 26, data: "2026-12-06", tipo: "melhoria", titulo: "Agora é RoyalHub", texto: "O app mudou de nome: agora é RoyalHub, na abertura, no topo com as luzes e em todas as telas. Mesmo app: sua conta, seus jogos e suas configurações continuam iguais." },
+  { id: 27, data: "2026-12-11", tipo: "correcao", titulo: "Atualização e dados mais protegidos", texto: "O RoyalHub agora só aceita atualização vinda da publicação oficial do próprio app e confere o arquivo antes de instalar. No Android, a versão publicada também deixou de ser depurável, para outros apps não lerem seus dados guardados." },
 ];
 
 export const ROTULO: Record<TipoNovidade, string> = { novo: "Novo", melhoria: "Melhorou", correcao: "Corrigido" };
